@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>單字地下城 Vocab Dungeon｜高中 1-6 級單字挑戰</title>
+  <title>單字地下城 Vocab Dungeon v2｜高中 1-6 級單字與英聽挑戰</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0f172a" />
@@ -11,7 +11,6 @@
     :root {
       --bg: #0f172a;
       --card: #1e293b;
-      --card-hover: #334155;
       --primary: #38bdf8;
       --accent: #f59e0b;
       --success: #10b981;
@@ -22,31 +21,31 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
     body {
-      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 65%);
+      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 68%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
     .app-container {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
     .header-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(30, 41, 59, 0.85);
+      background: rgba(30, 41, 59, 0.88);
       backdrop-filter: blur(8px);
       padding: 12px 16px;
       border-radius: 16px;
       border: 1px solid rgba(255,255,255,0.08);
     }
-    .brand { font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+    .brand { font-weight: 800; font-size: 1.08rem; display: flex; align-items: center; gap: 8px; }
     .badge-rank {
       background: linear-gradient(135deg, var(--accent), #ea580c);
       color: #fff;
@@ -58,48 +57,45 @@
     .card {
       background: var(--card);
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px;
       border: 1px solid rgba(255,255,255,0.08);
       box-shadow: 0 10px 25px rgba(0,0,0,0.35);
     }
     .section-title {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--primary);
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    /* Stats Row */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 4px;
     }
     .stat-box {
       background: rgba(15, 23, 42, 0.65);
-      padding: 12px 8px;
+      padding: 10px 8px;
       border-radius: 14px;
       text-align: center;
     }
-    .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
     .stat-val.cyan { color: var(--primary); }
     .stat-val.pink { color: var(--danger); }
-    .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .stat-lbl { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 
-    /* Level Selector */
     .level-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
     .lv-btn {
       background: rgba(15, 23, 42, 0.7);
       border: 2px solid transparent;
       border-radius: 14px;
-      padding: 12px 8px;
+      padding: 10px 6px;
       color: var(--text);
       cursor: pointer;
       transition: all 0.2s;
@@ -110,11 +106,11 @@
       background: rgba(56, 189, 248, 0.15);
       transform: translateY(-2px);
     }
-    .lv-num { font-size: 1.1rem; font-weight: 800; }
-    .lv-sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+    .lv-num { font-size: 1.05rem; font-weight: 800; }
+    .lv-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
     .scope-hint {
-      margin-top: 10px;
-      font-size: 0.82rem;
+      margin-top: 8px;
+      font-size: 0.8rem;
       color: #cbd5e1;
       background: rgba(56, 189, 248, 0.1);
       padding: 8px 12px;
@@ -122,7 +118,6 @@
       border-left: 3px solid var(--primary);
     }
 
-    /* Count Selector */
     .count-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -132,7 +127,7 @@
       background: rgba(15, 23, 42, 0.7);
       border: 2px solid transparent;
       border-radius: 12px;
-      padding: 10px 4px;
+      padding: 9px 4px;
       color: var(--text);
       font-weight: 700;
       cursor: pointer;
@@ -144,42 +139,35 @@
       color: var(--accent);
     }
 
-    /* Toggle Switch */
     .toggle-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: rgba(15, 23, 42, 0.6);
-      padding: 12px 14px;
+      padding: 10px 14px;
       border-radius: 14px;
     }
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 48px;
-      height: 26px;
-    }
+    .switch { position: relative; display: inline-block; width: 46px; height: 24px; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
       position: absolute; cursor: pointer; inset: 0;
-      background-color: #475569; transition: .3s; border-radius: 26px;
+      background-color: #475569; transition: .3s; border-radius: 24px;
     }
     .slider:before {
-      position: absolute; content: ""; height: 20px; width: 20px;
+      position: absolute; content: ""; height: 18px; width: 18px;
       left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%;
     }
     input:checked + .slider { background-color: var(--success); }
     input:checked + .slider:before { transform: translateX(22px); }
 
-    /* Action Buttons */
     .btn-primary {
       width: 100%;
-      padding: 15px;
+      padding: 14px;
       border: none;
       border-radius: 16px;
       background: linear-gradient(135deg, #0284c7, #38bdf8);
       color: #fff;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
@@ -192,13 +180,13 @@
       gap: 10px;
     }
     .btn-sec {
-      padding: 12px;
+      padding: 11px;
       border-radius: 14px;
       border: 1px solid rgba(255,255,255,0.12);
       background: rgba(30, 41, 59, 0.9);
       color: var(--text);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
     }
     .btn-sec.danger-tint { border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
@@ -209,16 +197,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
     }
-    .hp-hearts { color: var(--danger); letter-spacing: 2px; font-size: 1.1rem; }
+    .hp-hearts { color: var(--danger); letter-spacing: 1px; font-size: 1.05rem; }
     .combo-pill {
       background: rgba(245, 158, 11, 0.2);
       color: var(--accent);
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+    }
+    /* Speed Crit Timer Bar */
+    .timer-wrap {
+      margin: 8px 0 12px;
+    }
+    .timer-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 3px;
     }
     .progress-track {
       width: 100%;
@@ -226,23 +225,52 @@
       background: #0f172a;
       border-radius: 999px;
       overflow: hidden;
-      margin: 10px 0 14px;
     }
-    .progress-fill {
+    .timer-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--purple));
-      width: 0%;
-      transition: width 0.3s ease;
+      background: linear-gradient(90deg, #10b981, #f59e0b, #f43f5e);
+      width: 100%;
+      transition: width 0.1s linear;
     }
+
+    /* Power-ups Skill Bar */
+    .skills-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .skill-btn {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      border-radius: 12px;
+      padding: 7px 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: 0.2s;
+    }
+    .skill-btn:hover:not(:disabled) { background: rgba(56, 189, 248, 0.2); transform: translateY(-1px); }
+    .skill-btn:disabled { opacity: 0.35; cursor: not-allowed; border-color: rgba(255,255,255,0.1); }
 
     /* Monster Arena */
     .arena {
-      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.18), rgba(15, 23, 42, 0.85));
+      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.2), rgba(15, 23, 42, 0.9));
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       text-align: center;
       position: relative;
-      border: 1px solid rgba(168, 85, 247, 0.25);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      transition: border-color 0.3s;
+    }
+    .arena.boss-arena {
+      background: radial-gradient(circle at center, rgba(244, 63, 94, 0.28), rgba(15, 23, 42, 0.95));
+      border: 2px solid var(--danger);
     }
     .q-type-tag {
       display: inline-block;
@@ -252,18 +280,29 @@
       border-radius: 8px;
       background: rgba(56, 189, 248, 0.2);
       color: var(--primary);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .q-type-tag.audio-mode { background: rgba(168, 85, 247, 0.25); color: #e9d5ff; }
+    .q-type-tag.audio-mode { background: rgba(168, 85, 247, 0.3); color: #f3e8ff; }
+    .q-type-tag.boss-tag { background: var(--danger); color: #fff; }
+
     .monster-svg {
-      width: 88px;
-      height: 88px;
-      margin: 4px auto;
+      width: 90px;
+      height: 90px;
+      margin: 2px auto;
+      cursor: pointer;
       animation: float 2.4s ease-in-out infinite;
+      transition: transform 0.15s;
+    }
+    .monster-svg:active { transform: scale(1.18) rotate(8deg); }
+    .monster-speech {
+      font-size: 0.75rem;
+      color: #fde047;
+      min-height: 18px;
+      font-weight: 700;
     }
     @keyframes float {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
     }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -271,56 +310,66 @@
       75% { transform: translateX(8px); }
     }
     .shake { animation: shake 0.35s ease; }
+    @keyframes critFlash {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.9); }
+      100% { box-shadow: 0 0 25px 8px rgba(245, 158, 11, 0); }
+    }
+    .crit-flash { animation: critFlash 0.6s ease; }
 
     .prompt-box {
-      margin-top: 12px;
-      font-size: 1.05rem;
-      line-height: 1.55;
+      margin-top: 8px;
+      font-size: 1.02rem;
+      line-height: 1.5;
       font-weight: 600;
       color: #f1f5f9;
-      min-height: 54px;
+      min-height: 52px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
     }
+
+    /* Dual Audio Controls: Word vs Full Sentence */
     .audio-controls {
       display: flex;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
       justify-content: center;
-      margin-top: 4px;
+      margin-top: 8px;
     }
     .audio-btn {
       background: linear-gradient(135deg, #7e22ce, #a855f7);
       border: none;
       color: white;
-      padding: 8px 14px;
-      border-radius: 12px;
+      padding: 7px 11px;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
-    .audio-btn.slow { background: #334155; }
+    .audio-btn.slow { background: #334155; border: 1px solid rgba(255,255,255,0.15); }
+    .audio-btn.sent { background: linear-gradient(135deg, #0369a1, #0284c7); }
+    .audio-btn:active { transform: scale(0.95); }
 
-    /* Options */
+    /* Options & Letter Tile Spelling Mode */
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 9px;
+      margin-top: 12px;
     }
     .opt-btn {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       border: 2px solid rgba(255,255,255,0.08);
       color: var(--text);
-      padding: 13px 16px;
+      padding: 12px 14px;
       border-radius: 14px;
       text-align: left;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s;
@@ -331,36 +380,85 @@
     .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: rgba(56, 189, 248, 0.12); }
     .opt-btn.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
     .opt-btn.wrong { border-color: var(--danger); background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+    .opt-btn.eliminated { opacity: 0.25; text-decoration: line-through; pointer-events: none; }
     .opt-prefix {
       width: 24px; height: 24px; border-radius: 6px;
       background: rgba(255,255,255,0.08);
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.8rem; font-weight: 800;
+      font-size: 0.8rem; font-weight: 800; flex-shrink: 0;
     }
 
-    /* Explanation Drawer */
+    /* Spelling Tiles UI */
+    .spell-box {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .spell-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+    }
+    .spell-slot {
+      min-width: 30px;
+      height: 36px;
+      padding: 0 6px;
+      border-bottom: 3px solid var(--primary);
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 6px 6px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .spell-slot.fixed { color: var(--primary); border-bottom-color: var(--muted); }
+    .spell-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+    .tile-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: #0f172a;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tile-btn:disabled { opacity: 0.25; cursor: default; }
+
+    /* Feedback Drawer */
     .feedback-box {
-      margin-top: 14px;
+      margin-top: 12px;
       background: rgba(15, 23, 42, 0.95);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       border-left: 4px solid var(--success);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       line-height: 1.5;
     }
     .feedback-box.is-wrong { border-left-color: var(--danger); }
-    .fb-word { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
-    .fb-meta { color: var(--accent); font-size: 0.82rem; margin-bottom: 6px; }
+    .fb-word { font-size: 1.15rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; justify-content: space-between; }
+    .fb-meta { color: var(--accent); font-size: 0.8rem; margin-bottom: 5px; }
 
-    /* Review & Dex List */
     .word-item {
-      background: rgba(15, 23, 42, 0.7);
-      padding: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 11px 12px;
       border-radius: 12px;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .tag-lv {
       font-size: 0.7rem;
@@ -376,19 +474,19 @@
   <div class="app-container">
     <!-- Top Header -->
     <div class="header-bar">
-      <div class="brand">⚔️ 單字地下城 <span style="font-size:0.75rem;color:var(--muted);">1-6級</span></div>
+      <div class="brand">⚔️ 單字地下城 <span style="font-size:0.74rem;color:var(--muted);">v2.0 擴充版</span></div>
       <div class="badge-rank" id="rankBadge">Lv.1 單字見習生</div>
     </div>
 
     <!-- VIEW 1: HOME LOBBY -->
-    <div id="homeView" class="card" style="display:flex;flex-direction:column;gap:16px;">
+    <div id="homeView" class="card" style="display:flex;flex-direction:column;gap:14px;">
       <div class="stats-grid">
         <div class="stat-box">
           <div class="stat-val" id="statSlain">0</div>
           <div class="stat-lbl">討伐魔物數</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val cyan" id="statMastered">0 / 72</div>
+          <div class="stat-val cyan" id="statMastered">0 / 180</div>
           <div class="stat-lbl">圖鑑解鎖</div>
         </div>
         <div class="stat-box">
@@ -407,23 +505,23 @@
           <button class="lv-btn" data-lv="5"><div class="lv-num">第 5 級</div><div class="lv-sub">高三上頂標</div></button>
           <button class="lv-btn" data-lv="6"><div class="lv-num">第 6 級</div><div class="lv-sub">高三下全包</div></button>
         </div>
-        <div class="scope-hint" id="scopeHint">目前範圍：包含 第 1 級（高一上）核心單字</div>
+        <div class="scope-hint" id="scopeHint">目前範圍：包含 第 1 級（高一上基礎字彙）</div>
       </div>
 
       <div>
-        <div class="section-title"><span>2. 選擇討伐題數</span></div>
+        <div class="section-title"><span>2. 選擇討伐題數（內建跨局防重複記憶）</span></div>
         <div class="count-row" id="countRow">
-          <button class="cnt-btn" data-cnt="5">5 題<br><span style="font-size:0.7rem;font-weight:400;">快閃巡邏</span></button>
-          <button class="cnt-btn active" data-cnt="10">10 題<br><span style="font-size:0.7rem;font-weight:400;">標準討伐</span></button>
-          <button class="cnt-btn" data-cnt="20">20 題<br><span style="font-size:0.7rem;font-weight:400;">深度遠征</span></button>
-          <button class="cnt-btn" data-cnt="30">30 題<br><span style="font-size:0.7rem;font-weight:400;">魔王試煉</span></button>
+          <button class="cnt-btn" data-cnt="5">5 題<br><span style="font-size:0.68rem;font-weight:400;">快閃巡邏</span></button>
+          <button class="cnt-btn active" data-cnt="10">10 題<br><span style="font-size:0.68rem;font-weight:400;">標準討伐</span></button>
+          <button class="cnt-btn" data-cnt="20">20 題<br><span style="font-size:0.68rem;font-weight:400;">深度遠征</span></button>
+          <button class="cnt-btn" data-cnt="30">30 題<br><span style="font-size:0.68rem;font-weight:400;">魔王試煉</span></button>
         </div>
       </div>
 
       <div class="toggle-row">
         <div>
-          <div style="font-weight:700;font-size:0.92rem;">🎧 聲波盲測（聽力題型）</div>
-          <div style="font-size:0.76rem;color:var(--muted);">隱藏文字，聆聽發音辨識單字（支援慢速）</div>
+          <div style="font-weight:700;font-size:0.9rem;">🎧 聲波盲測（英聽挑戰題型）</div>
+          <div style="font-size:0.75rem;color:var(--muted);">支援單字＋整句例句朗讀（正常 / 慢速）</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="audioToggle" checked />
@@ -434,7 +532,7 @@
       <button class="btn-primary" id="startBtn">⚔️ 進入地下城開始挑戰</button>
 
       <div class="secondary-actions">
-        <button class="btn-sec" id="openDexBtn">📖 單字圖鑑與字庫</button>
+        <button class="btn-sec" id="openDexBtn">📖 180字完整圖鑑</button>
         <button class="btn-sec danger-tint" id="revengeBtn">🔥 弱點特訓 (0)</button>
       </div>
     </div>
@@ -446,19 +544,49 @@
         <span class="combo-pill" id="comboBadge">🔥 0 Combo</span>
         <span class="hp-hearts" id="hpHearts">❤️❤️❤️❤️❤️</span>
       </div>
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="timer-wrap">
+        <div class="timer-label">
+          <span id="critHint">⚡ 8秒內答對觸發神速暴擊！</span>
+          <span id="timerSec">15.0s</span>
+        </div>
+        <div class="progress-track"><div class="timer-fill" id="timerFill"></div></div>
+      </div>
+
+      <!-- Hero Tactical Skills -->
+      <div class="skills-bar">
+        <button class="skill-btn" id="skill5050"><span>🔍 破甲斬</span><span style="font-size:0.66rem;color:var(--muted);">刪2錯項 (1)</span></button>
+        <button class="skill-btn" id="skillFreeze"><span>⏳ 時間凍結</span><span style="font-size:0.66rem;color:var(--muted);">暫停計時 (1)</span></button>
+        <button class="skill-btn" id="skillHeal"><span>🧪 生命藥水</span><span style="font-size:0.66rem;color:var(--muted);">回復1愛心 (1)</span></button>
+      </div>
 
       <div class="arena" id="arenaBox">
         <div class="q-type-tag" id="qTypeTag">情境克漏字</div>
-        <div id="monsterArt" class="monster-svg"></div>
+        <div id="monsterArt" class="monster-svg" title="點我互動！"></div>
+        <div class="monster-speech" id="monsterSpeech"></div>
         <div class="prompt-box" id="promptBox"></div>
+
+        <!-- Upgraded Audio Controls: Word & Full Sentence -->
         <div class="audio-controls" id="audioControls">
-          <button class="audio-btn" id="speakNormalBtn">🔊 正常語速 1.0x</button>
-          <button class="audio-btn slow" id="speakSlowBtn">🐢 慢速重聽 0.7x</button>
+          <button class="audio-btn" id="speakWordNormBtn">🔊 單字 1.0x</button>
+          <button class="audio-btn slow" id="speakWordSlowBtn">🐢 單字 0.7x</button>
+          <button class="audio-btn sent" id="speakSentNormBtn">🗣️ 整句 1.0x</button>
+          <button class="audio-btn slow" id="speakSentSlowBtn">🐢 整句 0.7x</button>
         </div>
       </div>
 
+      <!-- Multiple Choice Options -->
       <div class="options-list" id="optionsList"></div>
+
+      <!-- Interactive Letter Tile Spelling Mode -->
+      <div class="spell-box hidden" id="spellBox">
+        <div class="spell-slots" id="spellSlots"></div>
+        <div class="spell-bank" id="spellBank"></div>
+        <div style="display:flex;gap:8px;width:100%;">
+          <button class="btn-sec" id="spellClearBtn" style="flex:1;">↩️ 清除重拼</button>
+          <button class="btn-primary" id="spellSubmitBtn" style="flex:2;padding:10px;font-size:0.95rem;">⚔️ 確認拼字攻擊</button>
+        </div>
+      </div>
 
       <div id="feedbackBox" class="feedback-box hidden"></div>
       <button id="nextBtn" class="btn-primary hidden" style="margin-top:12px;">下一關 ➜</button>
@@ -469,7 +597,7 @@
       <div style="text-align:center;">
         <div style="font-size:2.4rem;" id="resultEmoji">🏆</div>
         <h2 id="resultTitle" style="margin:6px 0;">討伐成功！</h2>
-        <p style="color:var(--muted);font-size:0.88rem;" id="resultSub">獲得經驗值 +120 EXP</p>
+        <p style="color:var(--muted);font-size:0.88rem;" id="resultSub">擊敗 10 / 10 隻單字魔物</p>
       </div>
 
       <div class="stats-grid">
@@ -487,7 +615,7 @@
         </div>
       </div>
 
-      <div class="section-title"><span>📜 本局戰鬥紀錄</span></div>
+      <div class="section-title"><span>📜 本局戰鬥紀錄（點擊喇叭可聽單字與例句）</span></div>
       <div id="resultList" style="max-height:240px;overflow-y:auto;"></div>
 
       <div class="secondary-actions">
@@ -496,34 +624,33 @@
       </div>
     </div>
 
-    <!-- VIEW 4: VOCAB DEX / MODAL -->
+    <!-- VIEW 4: VOCAB DEX -->
     <div id="dexView" class="card hidden">
       <div class="section-title">
-        <span>📖 教育部 1-6 級精選圖鑑</span>
+        <span>📖 教育部 1-6 級精選圖鑑 (180字)</span>
         <button class="btn-sec" id="closeDexBtn" style="padding:5px 10px;font-size:0.8rem;">返回</button>
       </div>
-      <div style="display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;" id="dexFilterRow">
-        <button class="cnt-btn active" data-flv="0" style="padding:6px 10px;font-size:0.78rem;">全部</button>
-        <button class="cnt-btn" data-flv="1" style="padding:6px 10px;font-size:0.78rem;">1級</button>
-        <button class="cnt-btn" data-flv="2" style="padding:6px 10px;font-size:0.78rem;">2級</button>
-        <button class="cnt-btn" data-flv="3" style="padding:6px 10px;font-size:0.78rem;">3級</button>
-        <button class="cnt-btn" data-flv="4" style="padding:6px 10px;font-size:0.78rem;">4級</button>
-        <button class="cnt-btn" data-flv="5" style="padding:6px 10px;font-size:0.78rem;">5級</button>
-        <button class="cnt-btn" data-flv="6" style="padding:6px 10px;font-size:0.78rem;">6級</button>
+      <div style="display:flex;gap:5px;margin-bottom:10px;overflow-x:auto;" id="dexFilterRow">
+        <button class="cnt-btn active" data-flv="0" style="padding:6px 9px;font-size:0.76rem;">全部</button>
+        <button class="cnt-btn" data-flv="1" style="padding:6px 9px;font-size:0.76rem;">1級</button>
+        <button class="cnt-btn" data-flv="2" style="padding:6px 9px;font-size:0.76rem;">2級</button>
+        <button class="cnt-btn" data-flv="3" style="padding:6px 9px;font-size:0.76rem;">3級</button>
+        <button class="cnt-btn" data-flv="4" style="padding:6px 9px;font-size:0.76rem;">4級</button>
+        <button class="cnt-btn" data-flv="5" style="padding:6px 9px;font-size:0.76rem;">5級</button>
+        <button class="cnt-btn" data-flv="6" style="padding:6px 9px;font-size:0.76rem;">6級</button>
       </div>
       <div id="dexList" style="max-height:380px;overflow-y:auto;"></div>
     </div>
   </div>
 
   <script>
-    const VOCAB_DB = [{"w": "abandon", "kk": "[əˋbændən]", "pos": "v.", "zh": "放棄；遺棄", "lv": 1, "ex": "Never ____ hope even when facing the toughest challenges in life.", "root": "a- (加強) + bandon (控制) → 解除控制 → 放棄", "syn": "desert, forsake", "dist": ["absorb", "achieve", "admire"]}, {"w": "absorb", "kk": "[əbˋsɔrb]", "pos": "v.", "zh": "吸收；使全神貫注", "lv": 1, "ex": "Plants ____ carbon dioxide from the air and release oxygen.", "root": "ab- (離去) + sorb (吸) → 吸進去", "syn": "soak up, engross", "dist": ["abandon", "afford", "adapt"]}, {"w": "achieve", "kk": "[əˋtʃiv]", "pos": "v.", "zh": "達成；實現", "lv": 1, "ex": "With steady effort, you can ____ your goal of entering a top university.", "root": "a- + chieve (頭/首) → 達到頂端 → 達成", "syn": "accomplish, attain", "dist": ["admire", "admit", "advise"]}, {"w": "adapt", "kk": "[əˋdæpt]", "pos": "v.", "zh": "適應；改編", "lv": 1, "ex": "It took the freshman several weeks to ____ to the new school environment.", "root": "ad- (向) + apt (適合) → 使適合 → 適應", "syn": "adjust, modify", "dist": ["adopt", "adept", "adore"]}, {"w": "admire", "kk": "[ədˋmaɪr]", "pos": "v.", "zh": "欽佩；欣賞", "lv": 1, "ex": "Many students ____ the scientist for her dedication to medical research.", "root": "ad- (向) + mire (驚奇) → 驚奇地看 → 欽佩", "syn": "respect, appreciate", "dist": ["admit", "advise", "afford"]}, {"w": "afford", "kk": "[əˋford]", "pos": "v.", "zh": "負擔得起；提供", "lv": 1, "ex": "Because of the high rent in Taipei, many young workers cannot ____ an apartment.", "root": "af- (向) + ford (前進) → 給予能力 → 負擔得起", "syn": "bear, provide", "dist": ["affect", "attract", "attack"]}, {"w": "anxious", "kk": "[ˋæŋkʃəs]", "pos": "adj.", "zh": "焦慮的；渴望的", "lv": 1, "ex": "Parents are often ____ about their children's safety when they travel alone.", "root": "anx (緊縮/窒息) + -ious → 心情緊繃的 → 焦慮的", "syn": "worried, eager", "dist": ["curious", "various", "serious"]}, {"w": "apologize", "kk": "[əˋpɑlədʒaɪz]", "pos": "v.", "zh": "道歉", "lv": 1, "ex": "You should ____ to your teammate for arriving late to the rehearsal.", "root": "apo- (離開) + log (說) + -ize → 說開來 → 道歉", "syn": "say sorry, regret", "dist": ["recognize", "organize", "memorize"]}, {"w": "attract", "kk": "[əˋtrækt]", "pos": "v.", "zh": "吸引", "lv": 1, "ex": "The colorful night markets in Taiwan ____ millions of tourists every year.", "root": "at- (向) + tract (拉) → 拉過來 → 吸引", "syn": "draw, fascinate", "dist": ["attack", "attach", "attain"]}, {"w": "available", "kk": "[əˋveləb!]", "pos": "adj.", "zh": "可獲得的；有空的", "lv": 1, "ex": "Tickets for the popular concert are no longer ____ online.", "root": "a- + vail (價值/力量) + -able → 有効力的 → 可取得的", "syn": "accessible, free", "dist": ["valuable", "suitable", "capable"]}, {"w": "benefit", "kk": "[ˋbɛnəfɪt]", "pos": "n./v.", "zh": "益處；受益", "lv": 1, "ex": "Regular exercise will greatly ____ both your physical and mental health.", "root": "bene- (好) + fit (做) → 做好事 → 益處", "syn": "advantage, profit", "dist": ["budget", "banquet", "blanket"]}, {"w": "challenge", "kk": "[ˋtʃælɪndʒ]", "pos": "n./v.", "zh": "挑戰", "lv": 1, "ex": "Learning a foreign language is a rewarding ____ for high school students.", "root": "calumnia (指控/挑釁)演變而來 → 挑戰", "syn": "dare, test", "dist": ["channel", "chamber", "chapter"]}, {"w": "commercial", "kk": "[kəˋmɝʃəl]", "pos": "adj./n.", "zh": "商業的；廣告", "lv": 2, "ex": "The company aired a creative ____ during the World Cup final.", "root": "com- + merc (貿易) + -ial → 貿易相關的 → 商業的", "syn": "business, advertisement", "dist": ["official", "artificial", "financial"]}, {"w": "communicate", "kk": "[kəˋmjunə͵ket]", "pos": "v.", "zh": "溝通；傳達", "lv": 2, "ex": "Social media allows people to ____ with friends across the globe instantly.", "root": "com- (共同) + mun (服務/分享) + -icate → 共同分享 → 溝通", "syn": "convey, interact", "dist": ["concentrate", "celebrate", "cooperate"]}, {"w": "concentrate", "kk": "[ˋkɑnsɛn͵tret]", "pos": "v.", "zh": "專心；集中", "lv": 2, "ex": "Turn off your smartphone notifications so you can ____ on your studies.", "root": "con- (共同) + centr (中心) + -ate → 集中到中心 → 專心", "syn": "focus, centralize", "dist": ["celebrate", "compensate", "complicate"]}, {"w": "confident", "kk": "[ˋkɑnfədənt]", "pos": "adj.", "zh": "有信心的", "lv": 2, "ex": "After practicing her speech ten times, she felt ____ on the stage.", "root": "con- (完全) + fid (相信) + -ent → 完全相信的 → 有信心的", "syn": "assured, positive", "dist": ["confidential", "convenient", "consistent"]}, {"w": "consequence", "kk": "[ˋkɑnsə͵kwɛns]", "pos": "n.", "zh": "結果；後果", "lv": 2, "ex": "Global warming is a serious ____ of excessive carbon emissions.", "root": "con- (共同) + sequ (跟隨) + -ence → 緊隨其後的事 → 後果", "syn": "result, outcome", "dist": ["sequence", "frequency", "eloquence"]}, {"w": "contribute", "kk": "[kənˋtrɪbjut]", "pos": "v.", "zh": "貢獻；促成；投稿", "lv": 2, "ex": "Everyone in the community should ____ to protecting the local environment.", "root": "con- (共同) + tribute (給予) → 共同給予 → 貢獻", "syn": "donate, devote", "dist": ["distribute", "attribute", "substitute"]}, {"w": "convince", "kk": "[kənˋvɪns]", "pos": "v.", "zh": "說服；使確信", "lv": 2, "ex": "The salesperson tried to ____ the customer to buy the latest laptop.", "root": "con- (完全) + vince (征服) → 徹底征服(想法) → 說服", "syn": "persuade, assure", "dist": ["confuse", "confirm", "conquer"]}, {"w": "curious", "kk": "[ˋkjʊrɪəs]", "pos": "adj.", "zh": "好奇的", "lv": 2, "ex": "Children are naturally ____ about how things work in the world.", "root": "cur (關心/注意) + -ious → 充滿關心的 → 好奇的", "syn": "inquisitive, interested", "dist": ["furious", "serious", "cautious"]}, {"w": "decrease", "kk": "[dɪˋkris]", "pos": "v./n.", "zh": "減少；降低", "lv": 2, "ex": "The government launched a campaign to ____ plastic waste on beaches.", "root": "de- (向下) + crease (增長) → 向下長 → 減少", "syn": "reduce, decline", "dist": ["increase", "release", "disease"]}, {"w": "deliver", "kk": "[dɪˋlɪvɚ]", "pos": "v.", "zh": "遞送；發表(演說)", "lv": 2, "ex": "The principal will ____ an inspiring speech at the graduation ceremony.", "root": "de- (完全) + liber (自由) → 釋放出去 → 遞送/發表", "syn": "transport, give", "dist": ["discover", "recover", "deserve"]}, {"w": "demonstrate", "kk": "[ˋdɛmən͵stret]", "pos": "v.", "zh": "示範；證明；遊行", "lv": 2, "ex": "The experiment clearly ____ how solar energy can be converted into electricity.", "root": "de- (完全) + monstr (展示) + -ate → 完整展示 → 示範/證明", "syn": "illustrate, prove", "dist": ["decorate", "dominate", "dedicate"]}, {"w": "deserve", "kk": "[dɪˋzɝv]", "pos": "v.", "zh": "應得；值得", "lv": 2, "ex": "After months of hard training, the athletes truly ____ the gold medal.", "root": "de- (完全) + serve (服務) → 盡心服務所換來的 → 應得", "syn": "earn, merit", "dist": ["observe", "preserve", "reserve"]}, {"w": "accomplish", "kk": "[əˋkɑmplɪʃ]", "pos": "v.", "zh": "完成；實現", "lv": 3, "ex": "The engineering team managed to ____ the bridge construction ahead of schedule.", "root": "ac- (加強) + compl (填滿) + -ish → 填滿完成 → 實現", "syn": "fulfill, execute", "dist": ["accompany", "accustom", "acknowledge"]}, {"w": "accurate", "kk": "[ˋækjərɪt]", "pos": "adj.", "zh": "準確的；精確的", "lv": 3, "ex": "Weather forecasts have become much more ____ thanks to satellite technology.", "root": "ac- (向) + cur (用心) + -ate → 用心做的 → 準確的", "syn": "precise, exact", "dist": ["adequate", "affectionate", "appropriate"]}, {"w": "acknowledge", "kk": "[əkˋnɑlɪdʒ]", "pos": "v.", "zh": "承認；致謝", "lv": 3, "ex": "He refused to ____ that he had made a serious mistake in the report.", "root": "ac- (向) + knowledge (知道) → 讓對方知道收到 → 承認", "syn": "admit, recognize", "dist": ["accomplish", "accompany", "accuse"]}, {"w": "adequate", "kk": "[ˋædəkwɪt]", "pos": "adj.", "zh": "足夠的；適當的", "lv": 3, "ex": "Make sure you get ____ sleep before taking the college entrance exam.", "root": "ad- (向) + equ (相等) + -ate → 與需求相等 → 足夠的", "syn": "sufficient, ample", "dist": ["accurate", "delicate", "intimate"]}, {"w": "alternative", "kk": "[ɔlˋtɝnətɪv]", "pos": "n./adj.", "zh": "替代方案；二選一的", "lv": 3, "ex": "Wind and solar power are clean ____ to traditional fossil fuels.", "root": "alter (改變/另一) + -native → 另一種選擇 → 替代方案", "syn": "option, substitute", "dist": ["initiative", "perspective", "conservative"]}, {"w": "ambitious", "kk": "[æmˋbɪʃəs]", "pos": "adj.", "zh": "有野心的；雄心勃勃的", "lv": 3, "ex": "The ____ young entrepreneur plans to expand her startup to ten countries.", "root": "amb- (周圍) + it (走) + -ious → 四處奔走拉票 → 有野心的", "syn": "aspiring, determined", "dist": ["cautious", "anxious", "precious"]}, {"w": "apparent", "kk": "[əˋpærənt]", "pos": "adj.", "zh": "明顯的；表面上的", "lv": 3, "ex": "It was ____ from her smiling face that she had passed the interview.", "root": "ap- (向) + par (出現) + -ent → 顯現出來的 → 明顯的", "syn": "obvious, evident", "dist": ["transparent", "permanent", "prominent"]}, {"w": "appropriate", "kk": "[əˋproprɪɪt]", "pos": "adj.", "zh": "適當的；合適的", "lv": 3, "ex": "Jeans and sneakers are not ____ attire for a formal job interview.", "root": "ap- (向) + propri (自己的/專屬) + -ate → 專屬於該場合 → 適當的", "syn": "suitable, proper", "dist": ["approximate", "appreciate", "accurate"]}, {"w": "artificial", "kk": "[͵ɑrtəˋfɪʃəl]", "pos": "adj.", "zh": "人工的；人造的", "lv": 3, "ex": "____ intelligence is transforming industries from healthcare to education.", "root": "arti (技巧) + fic (做) + -ial → 用技巧做出來的 → 人造的", "syn": "synthetic, man-made", "dist": ["beneficial", "commercial", "superficial"]}, {"w": "authentic", "kk": "[ɔˋθɛntɪk]", "pos": "adj.", "zh": "道地的；真正的", "lv": 3, "ex": "This small restaurant in Tainan serves the most ____ beef soup in town.", "root": "auto- (自己) + hentes (實行者) → 親手做的真品 → 真正的", "syn": "genuine, real", "dist": ["automatic", "aesthetic", "athletic"]}, {"w": "bewilder", "kk": "[bɪˋwɪldɚ]", "pos": "v.", "zh": "使困惑；使不知所措", "lv": 3, "ex": "The complex subway map in Tokyo tends to ____ first-time visitors.", "root": "be- (使) + wilder (荒野/迷路) → 使像在荒野迷路 → 使困惑", "syn": "confuse, puzzle", "dist": ["wander", "wonder", "whisper"]}, {"w": "capacity", "kk": "[kəˋpæsətɪ]", "pos": "n.", "zh": "容量；能力", "lv": 3, "ex": "The Taipei Arena has a seating ____ of over fifteen thousand people.", "root": "cap (抓/容納) + -acity → 容納的量 → 容量", "syn": "volume, capability", "dist": ["captivity", "curiosity", "creativity"]}, {"w": "catastrophe", "kk": "[kəˋtæstrəfɪ]", "pos": "n.", "zh": "大災難；浩劫", "lv": 4, "ex": "Deforestation in the Amazon could lead to an ecological ____.", "root": "cata- (向下) + strophe (轉折) → 急轉直下 → 大災難", "syn": "disaster, calamity", "dist": ["atmosphere", "biography", "philosophy"]}, {"w": "collapse", "kk": "[kəˋlæps]", "pos": "v./n.", "zh": "倒塌；崩潰", "lv": 4, "ex": "Several poorly built bridges ____ during the severe earthquake.", "root": "col- (共同) + lapse (滑落) → 全部滑落下來 → 倒塌", "syn": "crumble, break down", "dist": ["collide", "collect", "combine"]}, {"w": "compassion", "kk": "[kəmˋpæʃən]", "pos": "n.", "zh": "同情心；憐憫", "lv": 4, "ex": "The nurse treated every elderly patient with genuine ____ and patience.", "root": "com- (共同) + pass (感受/受苦) + -ion → 感同身受 → 同情心", "syn": "sympathy, empathy", "dist": ["passion", "companion", "impression"]}, {"w": "compromise", "kk": "[ˋkɑmprə͵maɪz]", "pos": "n./v.", "zh": "妥協；折衷", "lv": 4, "ex": "In a successful marriage, both partners must learn to ____.", "root": "com- (共同) + promise (承諾) → 雙方互相承諾退讓 → 妥協", "syn": "concession, settle", "dist": ["enterprise", "supervise", "comprise"]}, {"w": "confidential", "kk": "[͵kɑnfəˋdɛnʃəl]", "pos": "adj.", "zh": "機密的；秘密的", "lv": 4, "ex": "All medical records of patients are kept strictly ____.", "root": "con- + fid (信任) + -ential → 僅限信任者知道的 → 機密的", "syn": "secret, classified", "dist": ["confident", "influential", "essential"]}, {"w": "conspicuous", "kk": "[kənˋspɪkjʊəs]", "pos": "adj.", "zh": "顯眼的；引人注目的", "lv": 4, "ex": "Her bright red coat made her ____ in the crowd at the train station.", "root": "con- (完全) + spic (看) + -uous → 大家一眼就看到 → 顯眼的", "syn": "noticeable, prominent", "dist": ["suspicious", "conscious", "contagious"]}, {"w": "contagious", "kk": "[kənˋtedʒəs]", "pos": "adj.", "zh": "傳染性的；有感染力的", "lv": 4, "ex": "Laughter is ____; when one person starts laughing, others soon join in.", "root": "con- (共同) + tag (接觸) + -ious → 接觸就傳開的 → 傳染性的", "syn": "infectious, spreading", "dist": ["courageous", "outrageous", "advantageous"]}, {"w": "controversial", "kk": "[͵kɑntrəˋvɝʃəl]", "pos": "adj.", "zh": "有爭議的", "lv": 4, "ex": "The proposal to build a new nuclear power plant remains highly ____.", "root": "contro- (反對) + vers (轉) + -ial → 意見相反的 → 有爭議的", "syn": "debatable, disputed", "dist": ["commercial", "confidential", "conventional"]}, {"w": "deliberately", "kk": "[dɪˋlɪbərɪtlɪ]", "pos": "adv.", "zh": "故意地；蓄意地", "lv": 4, "ex": "The witness claimed that the driver had ____ ignored the red traffic light.", "root": "de- + liber (天平/衡量) + -ately → 經過盤算地 → 故意地", "syn": "intentionally, on purpose", "dist": ["desperately", "delicately", "definitely"]}, {"w": "deteriorate", "kk": "[dɪˋtɪrɪə͵ret]", "pos": "v.", "zh": "惡化；變壞", "lv": 4, "ex": "Air quality in the basin tends to ____ rapidly during winter months.", "root": "deterior (更差的) + -ate → 變得更差 → 惡化", "syn": "worsen, decline", "dist": ["decorate", "demonstrate", "dominate"]}, {"w": "distinguish", "kk": "[dɪˋstɪŋgwɪʃ]", "pos": "v.", "zh": "區分；辨別", "lv": 4, "ex": "It is sometimes difficult to ____ between genuine news and fake information.", "root": "dis- (分開) + stingu (刺/標記) + -ish → 分別標記 → 區分", "syn": "differentiate, tell apart", "dist": ["extinguish", "accomplish", "astonish"]}, {"w": "eliminate", "kk": "[ɪˋlɪmə͵net]", "pos": "v.", "zh": "消除；淘汰", "lv": 4, "ex": "Proper handwashing can ____ most harmful bacteria on your skin.", "root": "e- (出) + limin (門檻) + -ate → 趕出門檻外 → 消除", "syn": "remove, eradicate", "dist": ["illuminate", "nominate", "dominate"]}, {"w": "ambiguous", "kk": "[æmˋbɪgjʊəs]", "pos": "adj.", "zh": "模稜兩可的；含糊不清的", "lv": 5, "ex": "The politician gave an ____ answer to avoid offending either side.", "root": "ambi- (兩邊) + ag (驅動) + -uous → 兩邊都說得通 → 模稜兩可的", "syn": "vague, unclear", "dist": ["ambitious", "anonymous", "autonomous"]}, {"w": "anonymous", "kk": "[əˋnɑnəməs]", "pos": "adj.", "zh": "匿名的；無名的", "lv": 5, "ex": "An ____ donor gave ten million dollars to the children's hospital.", "root": "an- (無) + onym (名字) + -ous → 沒有名字的 → 匿名的", "syn": "unnamed, unidentified", "dist": ["unanimous", "ambiguous", "enormous"]}, {"w": "arbitrary", "kk": "[ˋɑrbə͵trɛrɪ]", "pos": "adj.", "zh": "武斷的；任意的", "lv": 5, "ex": "A good judge never makes ____ decisions without examining the evidence.", "root": "arbitr (仲裁者) + -ary → 全憑個人裁決 → 武斷的", "syn": "random, capricious", "dist": ["ordinary", "temporary", "voluntary"]}, {"w": "catastrophic", "kk": "[͵kætəˋstrɑfɪk]", "pos": "adj.", "zh": "災難性的", "lv": 5, "ex": "Rising sea levels pose a ____ threat to low-lying island nations.", "root": "cata- + stroph + -ic → 毀滅性轉折的 → 災難性的", "syn": "disastrous, devastating", "dist": ["characteristic", "enthusiastic", "sympathetic"]}, {"w": "chronic", "kk": "[ˋkrɑnɪk]", "pos": "adj.", "zh": "慢性的；長期的", "lv": 5, "ex": "Lack of sleep can lead to ____ fatigue and weakened immunity.", "root": "chron (時間) + -ic → 持續很長時間的 → 慢性的", "syn": "persistent, long-term", "dist": ["chaotic", "exotic", "ironic"]}, {"w": "collaborate", "kk": "[kəˋlæbə͵ret]", "pos": "v.", "zh": "合作；協作", "lv": 5, "ex": "Scientists from twelve countries ____ on the international space project.", "root": "col- (共同) + labor (勞動) + -ate → 共同勞動 → 合作", "syn": "cooperate, team up", "dist": ["elaborate", "celebrate", "accelerate"]}, {"w": "compatible", "kk": "[kəmˋpætəb!]", "pos": "adj.", "zh": "相容的；合得來的", "lv": 5, "ex": "Make sure the new software is ____ with your computer's operating system.", "root": "com- (共同) + pat (承受) + -ible → 能共同並存的 → 相容的", "syn": "consistent, harmonious", "dist": ["comparable", "competitive", "capable"]}, {"w": "compensate", "kk": "[ˋkɑmpən͵set]", "pos": "v.", "zh": "補償；賠償", "lv": 5, "ex": "The airline promised to ____ passengers for the six-hour flight delay.", "root": "com- (共同) + pens (秤重/花費) + -ate → 平衡重量 → 補償", "syn": "reimburse, make up for", "dist": ["concentrate", "contemplate", "demonstrate"]}, {"w": "comprehensive", "kk": "[͵kɑmprɪˋhɛnsɪv]", "pos": "adj.", "zh": "全面的；綜合的", "lv": 5, "ex": "The report offers a ____ analysis of Taiwan's semiconductor industry.", "root": "com- (全部) + prehens (抓住) + -ive → 全部掌握的 → 全面的", "syn": "thorough, extensive", "dist": ["comprehensible", "apprehensive", "defensive"]}, {"w": "consolidate", "kk": "[kənˋsɑlə͵det]", "pos": "v.", "zh": "鞏固；合併", "lv": 5, "ex": "Reviewing notes right after class helps ____ new vocabulary in your memory.", "root": "con- (共同) + solid (堅固) + -ate → 使變得更堅固 → 鞏固", "syn": "strengthen, unify", "dist": ["calculate", "circulate", "stimulate"]}, {"w": "contradict", "kk": "[͵kɑntrəˋdɪkt]", "pos": "v.", "zh": "反駁；與…矛盾", "lv": 5, "ex": "The suspect's latest statement directly ____ what he told the police earlier.", "root": "contra- (相反) + dict (說) → 說出相反的話 → 與…矛盾", "syn": "oppose, conflict with", "dist": ["predict", "verdict", "addict"]}, {"w": "cynical", "kk": "[ˋsɪnɪk!]", "pos": "adj.", "zh": "憤世嫉俗的；冷嘲熱諷的", "lv": 5, "ex": "After experiencing several scams, he became ____ about online advertisements.", "root": "cyn (犬/犬儒學派) + -ical → 像犬儒般嘲諷世事 → 憤世嫉俗的", "syn": "skeptical, pessimistic", "dist": ["clinical", "critical", "typical"]}, {"w": "alleviate", "kk": "[əˋlivɪ͵et]", "pos": "v.", "zh": "減輕；緩和", "lv": 6, "ex": "Taking a warm bath can help ____ muscle soreness after intense exercise.", "root": "al- (向) + levi (輕) + -ate → 使變輕 → 減輕", "syn": "relieve, ease", "dist": ["abbreviate", "accelerate", "accumulate"]}, {"w": "camouflage", "kk": "[ˋkæmə͵flɑʒ]", "pos": "n./v.", "zh": "偽裝；掩飾", "lv": 6, "ex": "Chameleons change their skin color as a natural ____ against predators.", "root": "法語 camoufler (吹煙霧遮掩) → 偽裝", "syn": "disguise, conceal", "dist": ["sabotage", "espionage", "mirage"]}, {"w": "conscientious", "kk": "[͵kɑnʃɪˋɛnʃəs]", "pos": "adj.", "zh": "盡責的；一絲不苟的", "lv": 6, "ex": "A ____ doctor double-checks every prescription before giving it to a patient.", "root": "con- + sci (知道) + -entious → 憑良心做事的 → 盡責的", "syn": "diligent, scrupulous", "dist": ["conscious", "conspicuous", "contagious"]}, {"w": "depreciate", "kk": "[dɪˋpriʃɪ͵et]", "pos": "v.", "zh": "貶值；折舊", "lv": 6, "ex": "New cars usually ____ in value the moment they are driven off the lot.", "root": "de- (向下) + preci (價格) + -ate → 價格往下掉 → 貶值", "syn": "devalue, decline", "dist": ["appreciate", "differentiate", "negotiate"]}, {"w": "discrepancy", "kk": "[dɪsˋkrɛpənsɪ]", "pos": "n.", "zh": "差異；不一致", "lv": 6, "ex": "The auditor discovered a significant ____ between the two financial reports.", "root": "dis- (分開) + crep (響聲) + -ancy → 聲音不和諧 → 差異", "syn": "inconsistency, gap", "dist": ["efficiency", "deficiency", "proficiency"]}, {"w": "eloquent", "kk": "[ˋɛləkwənt]", "pos": "adj.", "zh": "雄辯的；有說服力的", "lv": 6, "ex": "Dr. Martin Luther King Jr. was famous for his ____ speeches on civil rights.", "root": "e- (出) + loqu (說) + -ent → 能流暢說出來的 → 雄辯的", "syn": "articulate, persuasive", "dist": ["frequent", "subsequent", "consequent"]}, {"w": "exacerbate", "kk": "[ɪgˋzæsɚ͵bet]", "pos": "v.", "zh": "使惡化；加劇", "lv": 6, "ex": "Scratching a mosquito bite will only ____ the itching and swelling.", "root": "ex- (加強) + acerb (尖酸/苦澀) + -ate → 使更苦澀 → 使惡化", "syn": "aggravate, worsen", "dist": ["exaggerate", "excavate", "evaporate"]}, {"w": "fluctuate", "kk": "[ˋflʌktʃʊ͵et]", "pos": "v.", "zh": "波動；起伏", "lv": 6, "ex": "Vegetable prices often ____ wildly after a major typhoon hits Taiwan.", "root": "fluctu (波浪) + -ate → 像波浪般起伏 → 波動", "syn": "vary, oscillate", "dist": ["evaluate", "evacuate", "graduate"]}, {"w": "impeccable", "kk": "[ɪmˋpɛkəb!]", "pos": "adj.", "zh": "無懈可擊的；完美的", "lv": 6, "ex": "Despite living abroad for years, she still speaks ____ Mandarin and English.", "root": "im- (不) + pecc (犯罪/過失) + -able → 沒有過失的 → 無懈可擊的", "syn": "flawless, faultless", "dist": ["implausible", "imperative", "impartial"]}, {"w": "indigenous", "kk": "[ɪnˋdɪdʒənəs]", "pos": "adj.", "zh": "原住民的；本土的", "lv": 6, "ex": "Formosan black bears are an ____ species unique to the mountains of Taiwan.", "root": "indi- (在內) + gen (出生) + -ous → 在當地出生的 → 本土的", "syn": "native, aboriginal", "dist": ["ingenious", "generous", "ambiguous"]}, {"w": "meticulous", "kk": "[məˋtɪkjələs]", "pos": "adj.", "zh": "一絲不苟的；極細心的", "lv": 6, "ex": "Restoring ancient paintings requires ____ attention to every tiny brushstroke.", "root": "metus (恐懼/小心) + -iculous → 小心翼翼的 → 一絲不苟的", "syn": "thorough, painstaking", "dist": ["ridiculous", "miraculous", "suspicious"]}, {"w": "unanimous", "kk": "[jʊˋnænəməs]", "pos": "adj.", "zh": "全體一致的", "lv": 6, "ex": "The jury reached a ____ verdict after three hours of careful deliberation.", "root": "un- (一) + anim (心智/精神) + -ous → 一條心的 → 全體一致的", "syn": "united, consensual", "dist": ["anonymous", "ambiguous", "enormous"]}];
+    const VOCAB_DB = [{"w": "abandon", "kk": "[əˋbændən]", "pos": "v.", "zh": "放棄；遺棄", "lv": 1, "ex": "Never ____ hope even when facing the toughest challenges in life.", "root": "a-(加強) + bandon(控制) → 放棄", "syn": "desert, forsake", "dist": ["absorb", "achieve", "admire"]}, {"w": "absorb", "kk": "[əbˋsɔrb]", "pos": "v.", "zh": "吸收；使全神貫注", "lv": 1, "ex": "Plants ____ carbon dioxide from the air and release oxygen.", "root": "ab-(離去) + sorb(吸) → 吸收", "syn": "soak up, engross", "dist": ["abandon", "afford", "adapt"]}, {"w": "achieve", "kk": "[əˋtʃiv]", "pos": "v.", "zh": "達成；實現", "lv": 1, "ex": "With steady effort, you can ____ your goal of entering a top university.", "root": "a- + chieve(首) → 達到頂端", "syn": "accomplish, attain", "dist": ["admire", "admit", "advise"]}, {"w": "adapt", "kk": "[əˋdæpt]", "pos": "v.", "zh": "適應；改編", "lv": 1, "ex": "It took the freshman several weeks to ____ to the new school environment.", "root": "ad-(向) + apt(適合) → 適應", "syn": "adjust, modify", "dist": ["adopt", "adept", "adore"]}, {"w": "admire", "kk": "[ədˋmaɪr]", "pos": "v.", "zh": "欽佩；欣賞", "lv": 1, "ex": "Many students ____ the scientist for her dedication to medical research.", "root": "ad-(向) + mire(驚奇) → 欽佩", "syn": "respect, appreciate", "dist": ["admit", "advise", "afford"]}, {"w": "afford", "kk": "[əˋford]", "pos": "v.", "zh": "負擔得起；提供", "lv": 1, "ex": "Because of the high rent in Taipei, many young workers cannot ____ an apartment.", "root": "af-(向) + ford(前進) → 負擔得起", "syn": "bear, provide", "dist": ["affect", "attract", "attack"]}, {"w": "anxious", "kk": "[ˋæŋkʃəs]", "pos": "adj.", "zh": "焦慮的；渴望的", "lv": 1, "ex": "Parents are often ____ about their children's safety when they travel alone.", "root": "anx(緊繃) + -ious → 焦慮的", "syn": "worried, eager", "dist": ["curious", "various", "serious"]}, {"w": "apologize", "kk": "[əˋpɑlədʒaɪz]", "pos": "v.", "zh": "道歉", "lv": 1, "ex": "You should ____ to your teammate for arriving late to the rehearsal.", "root": "apo-(離開) + log(說) + -ize → 道歉", "syn": "say sorry, regret", "dist": ["recognize", "organize", "memorize"]}, {"w": "attract", "kk": "[əˋtrækt]", "pos": "v.", "zh": "吸引", "lv": 1, "ex": "The colorful night markets in Taiwan ____ millions of tourists every year.", "root": "at-(向) + tract(拉) → 吸引", "syn": "draw, fascinate", "dist": ["attack", "attach", "attain"]}, {"w": "available", "kk": "[əˋveləb!]", "pos": "adj.", "zh": "可獲得的；有空的", "lv": 1, "ex": "Tickets for the popular concert are no longer ____ online.", "root": "a- + vail(力量) + -able → 可取得的", "syn": "accessible, free", "dist": ["valuable", "suitable", "capable"]}, {"w": "benefit", "kk": "[ˋbɛnəfɪt]", "pos": "n./v.", "zh": "益處；受益", "lv": 1, "ex": "Regular exercise will greatly ____ both your physical and mental health.", "root": "bene-(好) + fit(做) → 益處", "syn": "advantage, profit", "dist": ["budget", "banquet", "blanket"]}, {"w": "challenge", "kk": "[ˋtʃælɪndʒ]", "pos": "n./v.", "zh": "挑戰", "lv": 1, "ex": "Learning a foreign language is a rewarding ____ for high school students.", "root": "calumnia(挑釁) → 挑戰", "syn": "dare, test", "dist": ["channel", "chamber", "chapter"]}, {"w": "average", "kk": "[ˋævərɪdʒ]", "pos": "adj./n.", "zh": "平均的；平均數", "lv": 1, "ex": "On ____, Taiwanese high school students spend over eight hours at school daily.", "root": "avarie(均攤) → 平均", "syn": "mean, ordinary", "dist": ["arrange", "advantage", "beverage"]}, {"w": "balance", "kk": "[ˋbæləns]", "pos": "n./v.", "zh": "平衡；餘額", "lv": 1, "ex": "It is important for students to strike a ____ between studying and resting.", "root": "bi-(兩) + lance(秤盤) → 平衡", "syn": "equilibrium, stability", "dist": ["bounce", "branch", "glance"]}, {"w": "behavior", "kk": "[bɪˋhevjɚ]", "pos": "n.", "zh": "行為；舉止", "lv": 1, "ex": "Good table ____ is taught to children from a very young age.", "root": "behave(表現) + -ior → 行為", "syn": "conduct, manner", "dist": ["believer", "bachelor", "barrier"]}, {"w": "campaign", "kk": "[kæmˋpen]", "pos": "n./v.", "zh": "活動；戰役", "lv": 1, "ex": "The student council launched a ____ to promote recycling on campus.", "root": "camp(田野) + -aign → 行動/活動", "syn": "movement, drive", "dist": ["champion", "companion", "complain"]}, {"w": "celebrate", "kk": "[ˋsɛlə͵bret]", "pos": "v.", "zh": "慶祝", "lv": 1, "ex": "Families gather together to ____ the Lunar New Year with a big feast.", "root": "celebr(著名/熱鬧) + -ate → 慶祝", "syn": "commemorate, honor", "dist": ["accelerate", "concentrate", "cooperate"]}, {"w": "climate", "kk": "[ˋklaɪmɪt]", "pos": "n.", "zh": "氣候；風氣", "lv": 1, "ex": "Extreme weather events are clear signs of global ____ change.", "root": "clim(傾斜) + -ate → 氣候帶", "syn": "weather, atmosphere", "dist": ["climax", "client", "clinic"]}, {"w": "comfort", "kk": "[ˋkʌmfɚt]", "pos": "n./v.", "zh": "安慰；舒適", "lv": 1, "ex": "A warm cup of tea can bring great ____ on a cold, rainy afternoon.", "root": "com-(加強) + fort(力量) → 安慰", "syn": "console, ease", "dist": ["conflict", "confirm", "conquer"]}, {"w": "compare", "kk": "[kəmˋpɛr]", "pos": "v.", "zh": "比較；比喻", "lv": 1, "ex": "If you ____ the two smartphones, you will notice the difference in camera quality.", "root": "com-(共同) + pare(相等) → 比較", "syn": "contrast, match", "dist": ["compete", "complete", "complain"]}, {"w": "compete", "kk": "[kəmˋpit]", "pos": "v.", "zh": "競爭；比賽", "lv": 1, "ex": "Athletes from around the world ____ for gold medals in the Olympic Games.", "root": "com-(共同) + pete(追求) → 競爭", "syn": "contend, vie", "dist": ["complete", "compare", "compute"]}, {"w": "complain", "kk": "[kəmˋplen]", "pos": "v.", "zh": "抱怨；投訴", "lv": 1, "ex": "Many commuters ____ about the heavy traffic during rush hour.", "root": "com-(加強) + plain(拍打胸膛) → 抱怨", "syn": "grumble, protest", "dist": ["explain", "contain", "maintain"]}, {"w": "concern", "kk": "[kənˋsɝn]", "pos": "n./v.", "zh": "關心；擔憂；涉及", "lv": 1, "ex": "Air pollution has become a major ____ for residents in big cities.", "root": "con-(完全) + cern(篩選/看) → 關切", "syn": "worry, matter", "dist": ["concert", "confirm", "consent"]}, {"w": "contain", "kk": "[kənˋten]", "pos": "v.", "zh": "包含；容納；抑制", "lv": 1, "ex": "Fresh fruits and vegetables ____ essential vitamins for our bodies.", "root": "con-(一起) + tain(握住) → 包含", "syn": "include, hold", "dist": ["obtain", "maintain", "sustain"]}, {"w": "create", "kk": "[krɪˋet]", "pos": "v.", "zh": "創造；創作", "lv": 1, "ex": "Young designers use digital tools to ____ stunning visual artwork.", "root": "cre(生長/產生) + -ate → 創造", "syn": "invent, produce", "dist": ["creature", "credit", "crisis"]}, {"w": "culture", "kk": "[ˋkʌltʃɚ]", "pos": "n.", "zh": "文化；教養", "lv": 1, "ex": "Exploring local night markets is a great way to experience Taiwanese ____.", "root": "cult(耕作/培養) + -ure → 文化", "syn": "civilization, heritage", "dist": ["capture", "creature", "feature"]}, {"w": "damage", "kk": "[ˋdæmɪdʒ]", "pos": "n./v.", "zh": "損害；毀壞", "lv": 1, "ex": "The strong typhoon caused severe ____ to crops along the coast.", "root": "damnum(損失) → 損害", "syn": "harm, destruction", "dist": ["manage", "message", "package"]}, {"w": "decide", "kk": "[dɪˋsaɪd]", "pos": "v.", "zh": "決定；裁決", "lv": 1, "ex": "High school seniors must ____ which university major suits them best.", "root": "de-(切斷) + cide(切) → 決斷", "syn": "determine, resolve", "dist": ["divide", "provide", "reside"]}, {"w": "depend", "kk": "[dɪˋpɛnd]", "pos": "v.", "zh": "依賴；取決於", "lv": 1, "ex": "Whether we go hiking tomorrow will ____ on the weather forecast.", "root": "de-(向下) + pend(懸掛) → 依附", "syn": "rely, hinge on", "dist": ["defend", "demand", "descend"]}, {"w": "develop", "kk": "[dɪˋvɛləp]", "pos": "v.", "zh": "發展；培養；沖洗(底片)", "lv": 1, "ex": "Reading daily helps students ____ strong critical thinking skills.", "root": "de-(打開) + velop(包裹) → 展開/發展", "syn": "grow, cultivate", "dist": ["deliver", "deserve", "discover"]}, {"w": "commercial", "kk": "[kəˋmɝʃəl]", "pos": "adj./n.", "zh": "商業的；廣告", "lv": 2, "ex": "The company aired a creative ____ during the World Cup final.", "root": "com- + merc(貿易) + -ial → 商業的", "syn": "business, advertisement", "dist": ["official", "artificial", "financial"]}, {"w": "communicate", "kk": "[kəˋmjunə͵ket]", "pos": "v.", "zh": "溝通；傳達", "lv": 2, "ex": "Social media allows people to ____ with friends across the globe instantly.", "root": "com-(共同) + mun(分享) + -icate → 溝通", "syn": "convey, interact", "dist": ["concentrate", "celebrate", "cooperate"]}, {"w": "concentrate", "kk": "[ˋkɑnsɛn͵tret]", "pos": "v.", "zh": "專心；集中", "lv": 2, "ex": "Turn off your smartphone notifications so you can ____ on your studies.", "root": "con-(共同) + centr(中心) + -ate → 集中", "syn": "focus, centralize", "dist": ["celebrate", "compensate", "complicate"]}, {"w": "confident", "kk": "[ˋkɑnfədənt]", "pos": "adj.", "zh": "有信心的", "lv": 2, "ex": "After practicing her speech ten times, she felt ____ on the stage.", "root": "con-(完全) + fid(相信) + -ent → 有信心的", "syn": "assured, positive", "dist": ["confidential", "convenient", "consistent"]}, {"w": "consequence", "kk": "[ˋkɑnsə͵kwɛns]", "pos": "n.", "zh": "結果；後果", "lv": 2, "ex": "Global warming is a serious ____ of excessive carbon emissions.", "root": "con-(共同) + sequ(跟隨) + -ence → 後果", "syn": "result, outcome", "dist": ["sequence", "frequency", "eloquence"]}, {"w": "contribute", "kk": "[kənˋtrɪbjut]", "pos": "v.", "zh": "貢獻；促成；投稿", "lv": 2, "ex": "Everyone in the community should ____ to protecting the local environment.", "root": "con-(共同) + tribute(給予) → 貢獻", "syn": "donate, devote", "dist": ["distribute", "attribute", "substitute"]}, {"w": "convince", "kk": "[kənˋvɪns]", "pos": "v.", "zh": "說服；使確信", "lv": 2, "ex": "The salesperson tried to ____ the customer to buy the latest laptop.", "root": "con-(完全) + vince(征服) → 說服", "syn": "persuade, assure", "dist": ["confuse", "confirm", "conquer"]}, {"w": "curious", "kk": "[ˋkjʊrɪəs]", "pos": "adj.", "zh": "好奇的", "lv": 2, "ex": "Children are naturally ____ about how things work in the world.", "root": "cur(關心) + -ious → 好奇的", "syn": "inquisitive, interested", "dist": ["furious", "serious", "cautious"]}, {"w": "decrease", "kk": "[dɪˋkris]", "pos": "v./n.", "zh": "減少；降低", "lv": 2, "ex": "The government launched a campaign to ____ plastic waste on beaches.", "root": "de-(向下) + crease(增長) → 減少", "syn": "reduce, decline", "dist": ["increase", "release", "disease"]}, {"w": "deliver", "kk": "[dɪˋlɪvɚ]", "pos": "v.", "zh": "遞送；發表(演說)", "lv": 2, "ex": "The principal will ____ an inspiring speech at the graduation ceremony.", "root": "de-(完全) + liber(自由) → 遞送/發表", "syn": "transport, give", "dist": ["discover", "recover", "deserve"]}, {"w": "demonstrate", "kk": "[ˋdɛmən͵stret]", "pos": "v.", "zh": "示範；證明；遊行", "lv": 2, "ex": "The experiment clearly ____ how solar energy can be converted into electricity.", "root": "de-(完全) + monstr(展示) + -ate → 證明", "syn": "illustrate, prove", "dist": ["decorate", "dominate", "dedicate"]}, {"w": "deserve", "kk": "[dɪˋzɝv]", "pos": "v.", "zh": "應得；值得", "lv": 2, "ex": "After months of hard training, the athletes truly ____ the gold medal.", "root": "de-(完全) + serve(服務) → 應得", "syn": "earn, merit", "dist": ["observe", "preserve", "reserve"]}, {"w": "disappoint", "kk": "[͵dɪsəˋpɔɪnt]", "pos": "v.", "zh": "使失望", "lv": 2, "ex": "The sequel to the hit movie did not ____ its loyal fans.", "root": "dis-(不) + appoint(指定) → 使落空/失望", "syn": "let down, frustrate", "dist": ["disappear", "disapprove", "discover"]}, {"w": "disaster", "kk": "[dɪˋzæstɚ]", "pos": "n.", "zh": "災難；不幸", "lv": 2, "ex": "Earthquakes are a frequent natural ____ in the Pacific Ring of Fire.", "root": "dis-(壞) + aster(星象) → 災難", "syn": "calamity, tragedy", "dist": ["disorder", "disease", "display"]}, {"w": "discover", "kk": "[dɪsˋkʌvɚ]", "pos": "v.", "zh": "發現；發覺", "lv": 2, "ex": "Scientists ____ new species of deep-sea creatures every year.", "root": "dis-(打開) + cover(蓋子) → 發現", "syn": "uncover, detect", "dist": ["recover", "deliver", "disappear"]}, {"w": "eager", "kk": "[ˋigɚ]", "pos": "adj.", "zh": "渴望的；熱切的", "lv": 2, "ex": "The students were ____ to hear the results of the science fair.", "root": "acer(尖銳/熱切) → 渴望的", "syn": "keen, anxious", "dist": ["eagle", "elder", "enter"]}, {"w": "educate", "kk": "[ˋɛdʒʊ͵ket]", "pos": "v.", "zh": "教育；培養", "lv": 2, "ex": "Schools aim to ____ students to become responsible global citizens.", "root": "e-(出) + duc(引導) + -ate → 引導出潛能", "syn": "teach, instruct", "dist": ["dedicate", "indicate", "medicate"]}, {"w": "efficient", "kk": "[əˋfɪʃənt]", "pos": "adj.", "zh": "有效率的", "lv": 2, "ex": "Taiwan's High Speed Rail is one of the most ____ transport systems in Asia.", "root": "ef-(出) + fic(做) + -ient → 做得出成果的", "syn": "productive, effective", "dist": ["sufficient", "ancient", "patient"]}, {"w": "embarrass", "kk": "[ɪmˋbærəs]", "pos": "v.", "zh": "使尷尬；使窘迫", "lv": 2, "ex": "Forgetting someone's name right after being introduced can ____ you.", "root": "em-(進入) + barras(障礙) → 受困窘迫", "syn": "awkward, humiliate", "dist": ["embrace", "emphasize", "empower"]}, {"w": "emphasize", "kk": "[ˋɛmfə͵saɪz]", "pos": "v.", "zh": "強調；重視", "lv": 2, "ex": "Teachers always ____ the importance of reading English articles daily.", "root": "em-(進入) + phas(顯示) + -ize → 凸顯/強調", "syn": "stress, highlight", "dist": ["apologize", "memorize", "recognize"]}, {"w": "encourage", "kk": "[ɪnˋkɝɪdʒ]", "pos": "v.", "zh": "鼓勵；激勵", "lv": 2, "ex": "Good coaches ____ players to learn from their mistakes rather than give up.", "root": "en-(使) + courage(勇氣) → 鼓勵", "syn": "inspire, motivate", "dist": ["enlarge", "enforce", "engage"]}, {"w": "environment", "kk": "[ɪnˋvaɪrənmənt]", "pos": "n.", "zh": "環境", "lv": 2, "ex": "Using reusable bags is a simple way to protect the ____.", "root": "en-(在內) + viron(圓圈) + -ment → 周遭環境", "syn": "surroundings, habitat", "dist": ["government", "experiment", "equipment"]}, {"w": "essential", "kk": "[ɪˋsɛnʃəl]", "pos": "adj.", "zh": "必不可少的；本質的", "lv": 2, "ex": "Water and sunlight are ____ for the survival of almost all plants.", "root": "ess(存在) + -ential → 存在必備的", "syn": "vital, indispensable", "dist": ["potential", "confidential", "influential"]}, {"w": "establish", "kk": "[əˋstæblɪʃ]", "pos": "v.", "zh": "建立；設立", "lv": 2, "ex": "The university was ____ over a hundred years ago.", "root": "e- + stabl(穩固) + -ish → 穩固建立", "syn": "found, set up", "dist": ["accomplish", "astonish", "publish"]}, {"w": "evidence", "kk": "[ˋɛvədəns]", "pos": "n.", "zh": "證據；跡象", "lv": 2, "ex": "Detectives searched the room carefully for any ____ left behind.", "root": "e-(出) + vid(看) + -ence → 看得出來的憑據", "syn": "proof, clue", "dist": ["confidence", "incident", "residence"]}, {"w": "familiar", "kk": "[fəˋmɪljɚ]", "pos": "adj.", "zh": "熟悉的；常見的", "lv": 2, "ex": "Her voice sounded ____, though I couldn't remember where we met.", "root": "famil(家庭) + -iar → 像家人般熟悉的", "syn": "acquainted, well-known", "dist": ["similar", "peculiar", "regular"]}, {"w": "fortunate", "kk": "[ˋfɔrtʃənɪt]", "pos": "adj.", "zh": "幸運的", "lv": 2, "ex": "We were ____ enough to catch the last train home before the storm hit.", "root": "fortun(命運/好運) + -ate → 幸運的", "syn": "lucky, blessed", "dist": ["accurate", "adequate", "passionate"]}, {"w": "generous", "kk": "[ˋdʒɛnərəs]", "pos": "adj.", "zh": "慷慨的；大方的", "lv": 2, "ex": "It was very ____ of him to donate half of his prize money to charity.", "root": "gener(出生/高貴) + -ous → 氣度高貴慷慨的", "syn": "charitable, unselfish", "dist": ["dangerous", "nervous", "numerous"]}, {"w": "gradually", "kk": "[ˋgrædʒʊəlɪ]", "pos": "adv.", "zh": "逐漸地；漸漸地", "lv": 2, "ex": "With daily practice, your English listening comprehension will ____ improve.", "root": "grad(步/階梯) + -ually → 一步步地", "syn": "steadily, slowly", "dist": ["actually", "eventually", "generally"]}, {"w": "hesitate", "kk": "[ˋhɛzə͵tet]", "pos": "v.", "zh": "猶豫；遲疑", "lv": 2, "ex": "Do not ____ to ask your teacher if you have any questions about the lesson.", "root": "hesit(黏住/卡住) + -ate → 停滯猶豫", "syn": "pause, waver", "dist": ["imitate", "irritate", "meditate"]}, {"w": "accomplish", "kk": "[əˋkɑmplɪʃ]", "pos": "v.", "zh": "完成；實現", "lv": 3, "ex": "The engineering team managed to ____ the bridge construction ahead of schedule.", "root": "ac-(加強) + compl(填滿) + -ish → 實現", "syn": "fulfill, execute", "dist": ["accompany", "accustom", "acknowledge"]}, {"w": "accurate", "kk": "[ˋækjərɪt]", "pos": "adj.", "zh": "準確的；精確的", "lv": 3, "ex": "Weather forecasts have become much more ____ thanks to satellite technology.", "root": "ac-(向) + cur(用心) + -ate → 準確的", "syn": "precise, exact", "dist": ["adequate", "affectionate", "appropriate"]}, {"w": "acknowledge", "kk": "[əkˋnɑlɪdʒ]", "pos": "v.", "zh": "承認；致謝", "lv": 3, "ex": "He refused to ____ that he had made a serious mistake in the report.", "root": "ac-(向) + knowledge(知道) → 承認", "syn": "admit, recognize", "dist": ["accomplish", "accompany", "accuse"]}, {"w": "adequate", "kk": "[ˋædəkwɪt]", "pos": "adj.", "zh": "足夠的；適當的", "lv": 3, "ex": "Make sure you get ____ sleep before taking the college entrance exam.", "root": "ad-(向) + equ(相等) + -ate → 足夠的", "syn": "sufficient, ample", "dist": ["accurate", "delicate", "intimate"]}, {"w": "alternative", "kk": "[ɔlˋtɝnətɪv]", "pos": "n./adj.", "zh": "替代方案；二選一的", "lv": 3, "ex": "Wind and solar power are clean ____ to traditional fossil fuels.", "root": "alter(另一) + -native → 替代方案", "syn": "option, substitute", "dist": ["initiative", "perspective", "conservative"]}, {"w": "ambitious", "kk": "[æmˋbɪʃəs]", "pos": "adj.", "zh": "有野心的；雄心勃勃的", "lv": 3, "ex": "The ____ young entrepreneur plans to expand her startup to ten countries.", "root": "amb-(周圍) + it(走) + -ious → 有野心的", "syn": "aspiring, determined", "dist": ["cautious", "anxious", "precious"]}, {"w": "apparent", "kk": "[əˋpærənt]", "pos": "adj.", "zh": "明顯的；表面上的", "lv": 3, "ex": "It was ____ from her smiling face that she had passed the interview.", "root": "ap-(向) + par(出現) + -ent → 明顯的", "syn": "obvious, evident", "dist": ["transparent", "permanent", "prominent"]}, {"w": "appropriate", "kk": "[əˋproprɪɪt]", "pos": "adj.", "zh": "適當的；合適的", "lv": 3, "ex": "Jeans and sneakers are not ____ attire for a formal job interview.", "root": "ap-(向) + propri(專屬) + -ate → 適當的", "syn": "suitable, proper", "dist": ["approximate", "appreciate", "accurate"]}, {"w": "artificial", "kk": "[͵ɑrtəˋfɪʃəl]", "pos": "adj.", "zh": "人工的；人造的", "lv": 3, "ex": "____ intelligence is transforming industries from healthcare to education.", "root": "arti(技巧) + fic(做) + -ial → 人造的", "syn": "synthetic, man-made", "dist": ["beneficial", "commercial", "superficial"]}, {"w": "authentic", "kk": "[ɔˋθɛntɪk]", "pos": "adj.", "zh": "道地的；真正的", "lv": 3, "ex": "This small restaurant in Tainan serves the most ____ beef soup in town.", "root": "auto-(自己) + hentes(實行) → 真正的", "syn": "genuine, real", "dist": ["automatic", "aesthetic", "athletic"]}, {"w": "bewilder", "kk": "[bɪˋwɪldɚ]", "pos": "v.", "zh": "使困惑；使不知所措", "lv": 3, "ex": "The complex subway map in Tokyo tends to ____ first-time visitors.", "root": "be-(使) + wilder(迷路) → 使困惑", "syn": "confuse, puzzle", "dist": ["wander", "wonder", "whisper"]}, {"w": "capacity", "kk": "[kəˋpæsətɪ]", "pos": "n.", "zh": "容量；能力", "lv": 3, "ex": "The Taipei Arena has a seating ____ of over fifteen thousand people.", "root": "cap(容納) + -acity → 容量", "syn": "volume, capability", "dist": ["captivity", "curiosity", "creativity"]}, {"w": "cautious", "kk": "[ˋkɔʃəs]", "pos": "adj.", "zh": "謹慎的；小心的", "lv": 3, "ex": "Drivers must be extra ____ when driving on mountain roads in heavy fog.", "root": "caut(小心) + -ious → 謹慎的", "syn": "careful, prudent", "dist": ["curious", "conscious", "precious"]}, {"w": "circumstance", "kk": "[ˋsɝkəm͵stæns]", "pos": "n.", "zh": "情況；環境；境遇", "lv": 3, "ex": "Under no ____ should you share your bank password with strangers.", "root": "circum-(周圍) + stance(站立) → 處境", "syn": "situation, condition", "dist": ["instance", "distance", "substance"]}, {"w": "collapse", "kk": "[kəˋlæps]", "pos": "v./n.", "zh": "倒塌；崩潰", "lv": 3, "ex": "Several old buildings ____ during the severe earthquake.", "root": "col-(共同) + lapse(滑落) → 倒塌", "syn": "crumble, break down", "dist": ["collide", "collect", "combine"]}, {"w": "companion", "kk": "[kəmˋpænjən]", "pos": "n.", "zh": "同伴；伴侶", "lv": 3, "ex": "A loyal dog is often described as a human's best ____.", "root": "com-(共同) + pan(麵包) + -ion → 一起吃麵包的人", "syn": "partner, comrade", "dist": ["campaign", "champion", "compassion"]}, {"w": "component", "kk": "[kəmˋponənt]", "pos": "n.", "zh": "成分；零件；組成部分", "lv": 3, "ex": "Semiconductor chips are a vital ____ of modern smartphones and cars.", "root": "com-(共同) + pon(放置) + -ent → 組成零件", "syn": "element, part", "dist": ["opponent", "continent", "confident"]}, {"w": "consume", "kk": "[kənˋsjum]", "pos": "v.", "zh": "消耗；消費；吃喝", "lv": 3, "ex": "Electric vehicles ____ far less energy than traditional gasoline cars.", "root": "con-(完全) + sume(拿取) → 消耗", "syn": "use up, devour", "dist": ["assume", "resume", "presume"]}, {"w": "contemporary", "kk": "[kənˋtɛmpə͵rɛrɪ]", "pos": "adj./n.", "zh": "當代的；同時代的人", "lv": 3, "ex": "The museum features an exhibition of ____ Taiwanese photography.", "root": "con-(同) + tempor(時間) + -ary → 當代的", "syn": "modern, current", "dist": ["temporary", "contrary", "voluntary"]}, {"w": "crucial", "kk": "[ˋkruʃəl]", "pos": "adj.", "zh": "關鍵性的；極重要的", "lv": 3, "ex": "Time management is ____ for scoring high on the college entrance exam.", "root": "cruc(十字路口) + -ial → 關鍵的", "syn": "critical, pivotal", "dist": ["casual", "usual", "visual"]}, {"w": "cultivate", "kk": "[ˋkʌltə͵vet]", "pos": "v.", "zh": "耕作；培養(習慣/能力)", "lv": 3, "ex": "Parents should ____ a love of reading in their children early on.", "root": "cult(耕種/培養) + -ivate → 培養", "syn": "foster, nurture", "dist": ["calculate", "circulate", "motivate"]}, {"w": "decline", "kk": "[dɪˋklaɪn]", "pos": "v./n.", "zh": "婉拒；下降；衰退", "lv": 3, "ex": "She politely ____ the invitation because she had to study for finals.", "root": "de-(向下) + cline(傾斜) → 下降/婉拒", "syn": "refuse, decrease", "dist": ["define", "design", "incline"]}, {"w": "demonstrate", "kk": "[ˋdɛmən͵stret]", "pos": "v.", "zh": "示範；證明", "lv": 3, "ex": "The coach will ____ how to serve the tennis ball properly.", "root": "de- + monstr(展示) + -ate → 示範", "syn": "show, illustrate", "dist": ["decorate", "dominate", "dedicate"]}, {"w": "desperate", "kk": "[ˋdɛspərɪt]", "pos": "adj.", "zh": "絕望的；不顧一切的", "lv": 3, "ex": "Lost in the desert without water, the hikers grew increasingly ____.", "root": "de-(無) + sper(希望) + -ate → 絕望的", "syn": "hopeless, frantic", "dist": ["separate", "deliberate", "accurate"]}, {"w": "discipline", "kk": "[ˋdɪsəplɪn]", "pos": "n./v.", "zh": "紀律；訓練；學科", "lv": 3, "ex": "Self-____ is the bridge between setting goals and accomplishing them.", "root": "discipul(學生/門徒) → 紀律訓練", "syn": "self-control, order", "dist": ["doctrine", "medicine", "deadline"]}, {"w": "domestic", "kk": "[dəˋmɛstɪk]", "pos": "adj.", "zh": "國內的；家庭的；馴養的", "lv": 3, "ex": "____ flights in Taiwan connect Taipei with Penghu, Kinmen, and Matsu.", "root": "dom(家/屋) + -estic → 國內的/家庭的", "syn": "internal, household", "dist": ["dramatic", "automatic", "democratic"]}, {"w": "elegant", "kk": "[ˋɛləgənt]", "pos": "adj.", "zh": "優雅的；精緻的", "lv": 3, "ex": "The pianist gave an ____ performance that moved the entire audience.", "root": "e-(出) + leg(挑選) + -ant → 精挑細選的優雅", "syn": "graceful, refined", "dist": ["elephant", "relevant", "tolerant"]}, {"w": "emerge", "kk": "[ɪˋmɝdʒ]", "pos": "v.", "zh": "浮現；出現；顯露", "lv": 3, "ex": "After hours of heavy rain, the sun finally ____ from behind the clouds.", "root": "e-(出) + merge(沉入) → 浮出水面", "syn": "appear, surface", "dist": ["immerse", "emergency", "merge"]}, {"w": "encounter", "kk": "[ɪnˋkaʊntɚ]", "pos": "v./n.", "zh": "遭遇；邂逅", "lv": 3, "ex": "Travelers often ____ unexpected cultural differences when visiting abroad.", "root": "en-(迎面) + counter(相對) → 遭遇", "syn": "come across, confront", "dist": ["counter", "account", "discount"]}, {"w": "evaluate", "kk": "[ɪˋvæljʊ͵et]", "pos": "v.", "zh": "評估；評價", "lv": 3, "ex": "Teachers use quizzes and projects to ____ students' learning progress.", "root": "e-(出) + valu(價值) + -ate → 評估價值", "syn": "assess, judge", "dist": ["evacuate", "evaporate", "fluctuate"]}, {"w": "catastrophe", "kk": "[kəˋtæstrəfɪ]", "pos": "n.", "zh": "大災難；浩劫", "lv": 4, "ex": "Deforestation in the Amazon could lead to an ecological ____.", "root": "cata-(向下) + strophe(轉折) → 大災難", "syn": "disaster, calamity", "dist": ["atmosphere", "biography", "philosophy"]}, {"w": "compassion", "kk": "[kəmˋpæʃən]", "pos": "n.", "zh": "同情心；憐憫", "lv": 4, "ex": "The nurse treated every elderly patient with genuine ____ and patience.", "root": "com-(共同) + pass(受苦) + -ion → 同情心", "syn": "sympathy, empathy", "dist": ["passion", "companion", "impression"]}, {"w": "compromise", "kk": "[ˋkɑmprə͵maɪz]", "pos": "n./v.", "zh": "妥協；折衷", "lv": 4, "ex": "In a successful partnership, both sides must be willing to ____.", "root": "com-(共同) + promise(承諾) → 妥協", "syn": "concession, settle", "dist": ["enterprise", "supervise", "comprise"]}, {"w": "confidential", "kk": "[͵kɑnfəˋdɛnʃəl]", "pos": "adj.", "zh": "機密的；秘密的", "lv": 4, "ex": "All medical records of patients are kept strictly ____.", "root": "con- + fid(信任) + -ential → 機密的", "syn": "secret, classified", "dist": ["confident", "influential", "essential"]}, {"w": "conspicuous", "kk": "[kənˋspɪkjʊəs]", "pos": "adj.", "zh": "顯眼的；引人注目的", "lv": 4, "ex": "Her bright red coat made her ____ in the crowd at the train station.", "root": "con-(完全) + spic(看) + -uous → 顯眼的", "syn": "noticeable, prominent", "dist": ["suspicious", "conscious", "contagious"]}, {"w": "contagious", "kk": "[kənˋtedʒəs]", "pos": "adj.", "zh": "傳染性的；有感染力的", "lv": 4, "ex": "Laughter is ____; when one person starts laughing, others soon join in.", "root": "con-(共同) + tag(接觸) + -ious → 傳染性的", "syn": "infectious, spreading", "dist": ["courageous", "outrageous", "advantageous"]}, {"w": "controversial", "kk": "[͵kɑntrəˋvɝʃəl]", "pos": "adj.", "zh": "有爭議的", "lv": 4, "ex": "The proposal to build a new power plant remains highly ____.", "root": "contro-(反對) + vers(轉) + -ial → 有爭議的", "syn": "debatable, disputed", "dist": ["commercial", "confidential", "conventional"]}, {"w": "deliberately", "kk": "[dɪˋlɪbərɪtlɪ]", "pos": "adv.", "zh": "故意地；蓄意地", "lv": 4, "ex": "The witness claimed that the driver had ____ ignored the red traffic light.", "root": "de- + liber(衡量) + -ately → 故意地", "syn": "intentionally, on purpose", "dist": ["desperately", "delicately", "definitely"]}, {"w": "deteriorate", "kk": "[dɪˋtɪrɪə͵ret]", "pos": "v.", "zh": "惡化；變壞", "lv": 4, "ex": "Air quality in the basin tends to ____ rapidly during winter months.", "root": "deterior(更差) + -ate → 惡化", "syn": "worsen, decline", "dist": ["decorate", "demonstrate", "dominate"]}, {"w": "distinguish", "kk": "[dɪˋstɪŋgwɪʃ]", "pos": "v.", "zh": "區分；辨別", "lv": 4, "ex": "It is sometimes difficult to ____ between genuine news and fake information.", "root": "dis-(分開) + stingu(標記) + -ish → 區分", "syn": "differentiate, tell apart", "dist": ["extinguish", "accomplish", "astonish"]}, {"w": "eliminate", "kk": "[ɪˋlɪmə͵net]", "pos": "v.", "zh": "消除；淘汰", "lv": 4, "ex": "Proper handwashing can ____ most harmful bacteria on your skin.", "root": "e-(出) + limin(門檻) + -ate → 消除", "syn": "remove, eradicate", "dist": ["illuminate", "nominate", "dominate"]}, {"w": "accommodate", "kk": "[əˋkɑmə͵det]", "pos": "v.", "zh": "容納；提供住宿；適應", "lv": 4, "ex": "The new conference hall can ____ up to two thousand participants.", "root": "ac-(向) + com- + mod(合適) + -ate → 容納", "syn": "house, hold", "dist": ["accumulate", "accelerate", "recommend"]}, {"w": "accumulate", "kk": "[əˋkjumjə͵let]", "pos": "v.", "zh": "累積；積聚", "lv": 4, "ex": "If you don't clean your desk regularly, dust and papers will quickly ____.", "root": "ac-(向) + cumul(堆積) + -ate → 累積", "syn": "amass, gather", "dist": ["accommodate", "calculate", "stimulate"]}, {"w": "adolescent", "kk": "[͵æd!ˋɛsnt]", "pos": "n./adj.", "zh": "青少年；青春期的", "lv": 4, "ex": "Many ____ experience rapid physical and emotional changes during high school.", "root": "ad-(向) + olesc(成長) + -ent → 成長中的青少年", "syn": "teenager, youth", "dist": ["innocent", "magnificent", "obedient"]}, {"w": "advocate", "kk": "[ˋædvəkɪt]", "pos": "v./n.", "zh": "提倡；擁護者", "lv": 4, "ex": "Environmental groups strongly ____ the use of renewable energy.", "root": "ad-(向) + voc(喊/聲) + -ate → 大聲疾呼提倡", "syn": "champion, support", "dist": ["allocate", "dedicate", "indicate"]}, {"w": "affection", "kk": "[əˋfɛkʃən]", "pos": "n.", "zh": "喜愛；關愛", "lv": 4, "ex": "Grandparents often show deep ____ for their grandchildren.", "root": "af-(向) + fect(做/情感) + -ion → 情感傾注", "syn": "fondness, warmth", "dist": ["infection", "perfection", "reflection"]}, {"w": "allocate", "kk": "[ˋælə͵ket]", "pos": "v.", "zh": "分配；撥出", "lv": 4, "ex": "The school decided to ____ more funds to upgrade the science laboratories.", "root": "al-(向) + loc(地方) + -ate → 放到指定位置/分配", "syn": "assign, allot", "dist": ["advocate", "locate", "relocate"]}, {"w": "applaud", "kk": "[əˋplɔd]", "pos": "v.", "zh": "鼓掌；讚賞", "lv": 4, "ex": "The audience stood up to ____ the orchestra at the end of the symphony.", "root": "ap-(向) + plaud(拍手) → 鼓掌", "syn": "clap, praise", "dist": ["appeal", "appear", "appoint"]}, {"w": "arrogant", "kk": "[ˋærəgənt]", "pos": "adj.", "zh": "傲慢的；自大的", "lv": 4, "ex": "His ____ attitude made it difficult for him to work well in a team.", "root": "ar-(向) + rog(要求) + -ant → 盛氣凌人", "syn": "haughty, conceited", "dist": ["ignorant", "elegant", "tolerant"]}, {"w": "assemble", "kk": "[əˋsɛmb!]", "pos": "v.", "zh": "集合；組裝", "lv": 4, "ex": "Students ____ in the auditorium every Monday morning for assembly.", "root": "as-(向) + sembl(一起) → 聚集組裝", "syn": "gather, put together", "dist": ["resemble", "tremble", "marble"]}, {"w": "attribute", "kk": "[əˋtrɪbjut]", "pos": "v./n.", "zh": "歸因於；特質", "lv": 4, "ex": "She ____ her success in the competition to her coach's strict guidance.", "root": "at-(向) + tribute(給予) → 歸功於", "syn": "ascribe, credit", "dist": ["contribute", "distribute", "substitute"]}, {"w": "authentic", "kk": "[ɔˋθɛntɪk]", "pos": "adj.", "zh": "道地的；真實可信的", "lv": 4, "ex": "Experts confirmed that the ancient calligraphy scroll was ____.", "root": "auto- + hentes → 真品", "syn": "genuine, legitimate", "dist": ["automatic", "pathetic", "synthetic"]}, {"w": "boycott", "kk": "[ˋbɔɪkɑt]", "pos": "v./n.", "zh": "抵制；杯葛", "lv": 4, "ex": "Consumers threatened to ____ the brand after the pollution scandal.", "root": "源自愛爾蘭地主 Boycott 之名 → 聯合抵制", "syn": "ban, reject", "dist": ["ballot", "ballet", "banquet"]}, {"w": "breathtaking", "kk": "[ˋbrɛθ͵tekɪŋ]", "pos": "adj.", "zh": "驚人的；美得令人屏息的", "lv": 4, "ex": "The sunrise view from the peak of Alishan is truly ____.", "root": "breath(呼吸) + taking(奪走) → 令人屏息", "syn": "stunning, magnificent", "dist": ["heartbreaking", "painstaking", "groundbreaking"]}, {"w": "candidate", "kk": "[ˋkændə͵det]", "pos": "n.", "zh": "候選人；應試者", "lv": 4, "ex": "Each ____ for student body president gave a five-minute speech.", "root": "candid(穿白袍的) + -ate → 古羅馬穿白袍競選者", "syn": "applicant, nominee", "dist": ["certificate", "delicate", "duplicate"]}, {"w": "coincidence", "kk": "[koˋɪnsədəns]", "pos": "n.", "zh": "巧合；同時發生", "lv": 4, "ex": "By pure ____, we booked the exact same flight to Tokyo.", "root": "co-(共同) + in-(在內) + cid(落下) → 同時落在一處/巧合", "syn": "chance, fluke", "dist": ["confidence", "incident", "consequence"]}, {"w": "commence", "kk": "[kəˋmɛns]", "pos": "v.", "zh": "開始；著手", "lv": 4, "ex": "The graduation ceremony will ____ at nine o'clock sharp.", "root": "com- + initiare(開始) → 正式開始", "syn": "begin, initiate", "dist": ["comment", "commerce", "commend"]}, {"w": "commodity", "kk": "[kəˋmɑdətɪ]", "pos": "n.", "zh": "商品；日用品", "lv": 4, "ex": "Crude oil and wheat are among the most heavily traded ____ globally.", "root": "com- + mod(標準/便利) + -ity → 商品", "syn": "merchandise, goods", "dist": ["community", "immunity", "security"]}, {"w": "compel", "kk": "[kəmˋpɛl]", "pos": "v.", "zh": "強迫；迫使", "lv": 4, "ex": "Heavy snowstorms ____ the airport to cancel dozens of flights.", "root": "com-(共同) + pel(推) → 迫使", "syn": "force, oblige", "dist": ["expel", "repel", "appeal"]}, {"w": "competent", "kk": "[ˋkɑmpətənt]", "pos": "adj.", "zh": "有能力的；勝任的", "lv": 4, "ex": "A ____ translator must master the cultural nuances of both languages.", "root": "com-(共同) + pet(追求) + -ent → 勝任的", "syn": "capable, proficient", "dist": ["confident", "consistent", "convenient"]}, {"w": "ambiguous", "kk": "[æmˋbɪgjʊəs]", "pos": "adj.", "zh": "模稜兩可的；含糊不清的", "lv": 5, "ex": "The politician gave an ____ answer to avoid offending either side.", "root": "ambi-(兩邊) + ag(驅動) + -uous → 模稜兩可的", "syn": "vague, unclear", "dist": ["ambitious", "anonymous", "autonomous"]}, {"w": "anonymous", "kk": "[əˋnɑnəməs]", "pos": "adj.", "zh": "匿名的；無名的", "lv": 5, "ex": "An ____ donor gave ten million dollars to the children's hospital.", "root": "an-(無) + onym(名字) + -ous → 匿名的", "syn": "unnamed, unidentified", "dist": ["unanimous", "ambiguous", "enormous"]}, {"w": "arbitrary", "kk": "[ˋɑrbə͵trɛrɪ]", "pos": "adj.", "zh": "武斷的；任意的", "lv": 5, "ex": "A good judge never makes ____ decisions without examining the evidence.", "root": "arbitr(仲裁者) + -ary → 武斷的", "syn": "random, capricious", "dist": ["ordinary", "temporary", "voluntary"]}, {"w": "catastrophic", "kk": "[͵kætəˋstrɑfɪk]", "pos": "adj.", "zh": "災難性的", "lv": 5, "ex": "Rising sea levels pose a ____ threat to low-lying island nations.", "root": "cata- + stroph + -ic → 災難性的", "syn": "disastrous, devastating", "dist": ["characteristic", "enthusiastic", "sympathetic"]}, {"w": "chronic", "kk": "[ˋkrɑnɪk]", "pos": "adj.", "zh": "慢性的；長期的", "lv": 5, "ex": "Lack of sleep can lead to ____ fatigue and weakened immunity.", "root": "chron(時間) + -ic → 慢性的", "syn": "persistent, long-term", "dist": ["chaotic", "exotic", "ironic"]}, {"w": "collaborate", "kk": "[kəˋlæbə͵ret]", "pos": "v.", "zh": "合作；協作", "lv": 5, "ex": "Scientists from twelve countries ____ on the international space project.", "root": "col-(共同) + labor(勞動) + -ate → 合作", "syn": "cooperate, team up", "dist": ["elaborate", "celebrate", "accelerate"]}, {"w": "compatible", "kk": "[kəmˋpætəb!]", "pos": "adj.", "zh": "相容的；合得來的", "lv": 5, "ex": "Make sure the new software is ____ with your computer's operating system.", "root": "com-(共同) + pat(承受) + -ible → 相容的", "syn": "consistent, harmonious", "dist": ["comparable", "competitive", "capable"]}, {"w": "compensate", "kk": "[ˋkɑmpən͵set]", "pos": "v.", "zh": "補償；賠償", "lv": 5, "ex": "The airline promised to ____ passengers for the six-hour flight delay.", "root": "com-(共同) + pens(秤重) + -ate → 補償", "syn": "reimburse, make up for", "dist": ["concentrate", "contemplate", "demonstrate"]}, {"w": "comprehensive", "kk": "[͵kɑmprɪˋhɛnsɪv]", "pos": "adj.", "zh": "全面的；綜合的", "lv": 5, "ex": "The report offers a ____ analysis of Taiwan's semiconductor industry.", "root": "com-(全部) + prehens(抓住) + -ive → 全面的", "syn": "thorough, extensive", "dist": ["comprehensible", "apprehensive", "defensive"]}, {"w": "consolidate", "kk": "[kənˋsɑlə͵det]", "pos": "v.", "zh": "鞏固；合併", "lv": 5, "ex": "Reviewing notes right after class helps ____ new vocabulary in your memory.", "root": "con-(共同) + solid(堅固) + -ate → 鞏固", "syn": "strengthen, unify", "dist": ["calculate", "circulate", "stimulate"]}, {"w": "contradict", "kk": "[͵kɑntrəˋdɪkt]", "pos": "v.", "zh": "反駁；與…矛盾", "lv": 5, "ex": "The suspect's latest statement directly ____ what he told the police earlier.", "root": "contra-(相反) + dict(說) → 與…矛盾", "syn": "oppose, conflict with", "dist": ["predict", "verdict", "addict"]}, {"w": "cynical", "kk": "[ˋsɪnɪk!]", "pos": "adj.", "zh": "憤世嫉俗的；冷嘲熱諷的", "lv": 5, "ex": "After experiencing several scams, he became ____ about online advertisements.", "root": "cyn(犬儒) + -ical → 憤世嫉俗的", "syn": "skeptical, pessimistic", "dist": ["clinical", "critical", "typical"]}, {"w": "adjacent", "kk": "[əˋdʒesnt]", "pos": "adj.", "zh": "鄰近的；毗連的", "lv": 5, "ex": "The new library was built on a plot ____ to the main science building.", "root": "ad-(向) + jac(躺/放) + -ent → 緊挨著的", "syn": "neighboring, adjoining", "dist": ["ancient", "apparent", "abundant"]}, {"w": "adversity", "kk": "[ədˋvɝsətɪ]", "pos": "n.", "zh": "逆境；不幸", "lv": 5, "ex": "True character is often revealed when a person faces severe ____.", "root": "ad-(反對) + vers(轉) + -ity → 逆境", "syn": "hardship, misfortune", "dist": ["diversity", "university", "curiosity"]}, {"w": "aesthetic", "kk": "[ɛsˋθɛtɪk]", "pos": "adj.", "zh": "美學的；審美的", "lv": 5, "ex": "The architect designed the museum with both practical and ____ appeal.", "root": "aesthet(感覺/美感) + -ic → 審美的", "syn": "artistic, tasteful", "dist": ["athletic", "authentic", "synthetic"]}, {"w": "affluent", "kk": "[ˋæflʊənt]", "pos": "adj.", "zh": "富裕的；豐饒的", "lv": 5, "ex": "Rapid economic growth transformed the once-poor village into an ____ suburb.", "root": "af-(向) + flu(流) + -ent → 財富湧入的", "syn": "wealthy, prosperous", "dist": ["fluent", "influential", "frequent"]}, {"w": "alienate", "kk": "[ˋeljən͵et]", "pos": "v.", "zh": "疏遠；使格格不入", "lv": 5, "ex": "Rude remarks can easily ____ even your closest friends and allies.", "root": "alien(外來的/疏遠) + -ate → 使疏遠", "syn": "estrange, isolate", "dist": ["alleviate", "eliminate", "illuminate"]}, {"w": "amplify", "kk": "[ˋæmplə͵faɪ]", "pos": "v.", "zh": "放大(聲音)；增強", "lv": 5, "ex": "Social media algorithms often ____ sensational news stories.", "root": "ampli(寬大) + -fy(使) → 放大", "syn": "magnify, boost", "dist": ["simplify", "clarify", "verify"]}, {"w": "analogy", "kk": "[əˋnælədʒɪ]", "pos": "n.", "zh": "類比；比喻", "lv": 5, "ex": "The teacher drew an ____ between the human brain and a supercomputer.", "root": "ana-(依照) + log(比例/說) + -y → 類比", "syn": "comparison, parallel", "dist": ["apology", "biology", "ecology"]}, {"w": "apprehensive", "kk": "[͵æprɪˋhɛnsɪv]", "pos": "adj.", "zh": "憂慮的；擔心的", "lv": 5, "ex": "Many students feel ____ the night before taking the university entrance exam.", "root": "ap- + prehens(抓住) + -ive → 揪心的/憂慮的", "syn": "anxious, uneasy", "dist": ["comprehensive", "aggressive", "impressive"]}, {"w": "articulate", "kk": "[ɑrˋtɪkjəlɪt]", "pos": "adj./v.", "zh": "口齒清晰的；清楚表達", "lv": 5, "ex": "She is an ____ speaker who can explain complex physics concepts simply.", "root": "articul(關節/連接) + -ate → 條理分明表達", "syn": "eloquent, expressive", "dist": ["calculate", "circulate", "particular"]}, {"w": "aspiration", "kk": "[͵æspəˋreʃən]", "pos": "n.", "zh": "抱負；渴望", "lv": 5, "ex": "Since childhood, he has held a strong ____ to become an aerospace engineer.", "root": "a-(向) + spir(呼吸/精神) + -ation → 志向抱負", "syn": "ambition, yearning", "dist": ["inspiration", "respiration", "perspiration"]}, {"w": "authentic", "kk": "[ɔˋθɛntɪk]", "pos": "adj.", "zh": "真實的；原汁原味的", "lv": 5, "ex": "Historians verified that the handwritten letter was an ____ document.", "root": "auto- + hentes → 貨真價實", "syn": "genuine, bona fide", "dist": ["automatic", "eccentric", "frantic"]}, {"w": "autonomous", "kk": "[ɔˋtɑnəməs]", "pos": "adj.", "zh": "自主的；自治的", "lv": 5, "ex": "Tech companies are racing to develop fully ____ self-driving cars.", "root": "auto-(自己) + nom(法則) + -ous → 自主的", "syn": "independent, self-governing", "dist": ["anonymous", "enormous", "monotonous"]}, {"w": "benevolent", "kk": "[bəˋnɛvələnt]", "pos": "adj.", "zh": "仁慈的；慈善的", "lv": 5, "ex": "A ____ philanthropist funded scholarships for underprivileged students.", "root": "bene-(好) + vol(意願) + -ent → 懷抱善意的", "syn": "kindhearted, charitable", "dist": ["violent", "equivalent", "prevalent"]}, {"w": "coherent", "kk": "[koˋhɪrənt]", "pos": "adj.", "zh": "連貫的；條理分明的", "lv": 5, "ex": "A high-scoring English essay requires a clear and ____ structure.", "root": "co-(共同) + her(黏著) + -ent → 緊密連貫的", "syn": "logical, consistent", "dist": ["inherent", "transparent", "apparent"]}, {"w": "complacent", "kk": "[kəmˋplesnt]", "pos": "adj.", "zh": "自滿的；得意的", "lv": 5, "ex": "After winning the first match, the team grew ____ and lost the next two.", "root": "com-(完全) + plac(取悅) + -ent → 自我滿足的", "syn": "smug, self-satisfied", "dist": ["adjacent", "innocent", "magnificent"]}, {"w": "contemplate", "kk": "[ˋkɑntəm͵plet]", "pos": "v.", "zh": "深思；凝視；打算", "lv": 5, "ex": "He sat quietly by the lake to ____ his future career choices.", "root": "con- + templ(神殿/觀察空間) + -ate → 沉思", "syn": "ponder, meditate", "dist": ["compensate", "concentrate", "demonstrate"]}, {"w": "credible", "kk": "[ˋkrɛdəb!]", "pos": "adj.", "zh": "可信的；可靠的", "lv": 5, "ex": "Journalists must verify information from at least two ____ sources.", "root": "cred(相信) + -ible → 可信的", "syn": "reliable, trustworthy", "dist": ["incredible", "edible", "eligible"]}, {"w": "cumulative", "kk": "[ˋkjumjə͵letɪv]", "pos": "adj.", "zh": "累積的；漸增的", "lv": 5, "ex": "The ____ effect of daily vocabulary review is remarkable after six months.", "root": "cumul(堆積) + -ative → 累積的", "syn": "collective, increasing", "dist": ["speculative", "imaginative", "alternative"]}, {"w": "alleviate", "kk": "[əˋlivɪ͵et]", "pos": "v.", "zh": "減輕；緩和", "lv": 6, "ex": "Taking a warm bath can help ____ muscle soreness after intense exercise.", "root": "al-(向) + levi(輕) + -ate → 減輕", "syn": "relieve, ease", "dist": ["abbreviate", "accelerate", "accumulate"]}, {"w": "camouflage", "kk": "[ˋkæmə͵flɑʒ]", "pos": "n./v.", "zh": "偽裝；掩飾", "lv": 6, "ex": "Chameleons change their skin color as a natural ____ against predators.", "root": "法語 camoufler(吹煙遮掩) → 偽裝", "syn": "disguise, conceal", "dist": ["sabotage", "espionage", "mirage"]}, {"w": "conscientious", "kk": "[͵kɑnʃɪˋɛnʃəs]", "pos": "adj.", "zh": "盡責的；一絲不苟的", "lv": 6, "ex": "A ____ doctor double-checks every prescription before giving it to a patient.", "root": "con- + sci(知道/良心) + -entious → 盡責的", "syn": "diligent, scrupulous", "dist": ["conscious", "conspicuous", "contagious"]}, {"w": "depreciate", "kk": "[dɪˋpriʃɪ͵et]", "pos": "v.", "zh": "貶值；折舊", "lv": 6, "ex": "New cars usually ____ in value the moment they are driven off the lot.", "root": "de-(向下) + preci(價格) + -ate → 貶值", "syn": "devalue, decline", "dist": ["appreciate", "differentiate", "negotiate"]}, {"w": "discrepancy", "kk": "[dɪsˋkrɛpənsɪ]", "pos": "n.", "zh": "差異；不一致", "lv": 6, "ex": "The auditor discovered a significant ____ between the two financial reports.", "root": "dis-(分開) + crep(響聲) + -ancy → 差異", "syn": "inconsistency, gap", "dist": ["efficiency", "deficiency", "proficiency"]}, {"w": "eloquent", "kk": "[ˋɛləkwənt]", "pos": "adj.", "zh": "雄辯的；有說服力的", "lv": 6, "ex": "Dr. Martin Luther King Jr. was famous for his ____ speeches on civil rights.", "root": "e-(出) + loqu(說) + -ent → 雄辯的", "syn": "articulate, persuasive", "dist": ["frequent", "subsequent", "consequent"]}, {"w": "exacerbate", "kk": "[ɪgˋzæsɚ͵bet]", "pos": "v.", "zh": "使惡化；加劇", "lv": 6, "ex": "Scratching a mosquito bite will only ____ the itching and swelling.", "root": "ex-(加強) + acerb(尖酸/苦澀) + -ate → 使惡化", "syn": "aggravate, worsen", "dist": ["exaggerate", "excavate", "evaporate"]}, {"w": "fluctuate", "kk": "[ˋflʌktʃʊ͵et]", "pos": "v.", "zh": "波動；起伏", "lv": 6, "ex": "Vegetable prices often ____ wildly after a major typhoon hits Taiwan.", "root": "fluctu(波浪) + -ate → 波動", "syn": "vary, oscillate", "dist": ["evaluate", "evacuate", "graduate"]}, {"w": "impeccable", "kk": "[ɪmˋpɛkəb!]", "pos": "adj.", "zh": "無懈可擊的；完美的", "lv": 6, "ex": "Despite living abroad for years, she still speaks ____ Mandarin and English.", "root": "im-(不) + pecc(過失) + -able → 無懈可擊的", "syn": "flawless, faultless", "dist": ["implausible", "imperative", "impartial"]}, {"w": "indigenous", "kk": "[ɪnˋdɪdʒənəs]", "pos": "adj.", "zh": "原住民的；本土的", "lv": 6, "ex": "Formosan black bears are an ____ species unique to the mountains of Taiwan.", "root": "indi-(在內) + gen(出生) + -ous → 本土的", "syn": "native, aboriginal", "dist": ["ingenious", "generous", "ambiguous"]}, {"w": "meticulous", "kk": "[məˋtɪkjələs]", "pos": "adj.", "zh": "一絲不苟的；極細心的", "lv": 6, "ex": "Restoring ancient paintings requires ____ attention to every tiny brushstroke.", "root": "metus(小心) + -iculous → 一絲不苟的", "syn": "thorough, painstaking", "dist": ["ridiculous", "miraculous", "suspicious"]}, {"w": "unanimous", "kk": "[jʊˋnænəməs]", "pos": "adj.", "zh": "全體一致的", "lv": 6, "ex": "The jury reached a ____ verdict after three hours of careful deliberation.", "root": "un-(一) + anim(心智) + -ous → 全體一致的", "syn": "united, consensual", "dist": ["anonymous", "ambiguous", "enormous"]}, {"w": "aberration", "kk": "[͵æbəˋreʃən]", "pos": "n.", "zh": "反常現象；偏差", "lv": 6, "ex": "The sudden snowstorm in April was considered a weather ____.", "root": "ab-(偏離) + err(漫遊/犯錯) + -ation → 偏差", "syn": "anomaly, deviation", "dist": ["generation", "operation", "liberation"]}, {"w": "acrimonious", "kk": "[͵ækrəˋmonɪəs]", "pos": "adj.", "zh": "尖刻的；激烈的", "lv": 6, "ex": "The debate between the two candidates turned increasingly ____.", "root": "acri(尖銳/苦澀) + -monious → 尖酸刻薄的", "syn": "bitter, hostile", "dist": ["harmonious", "ceremonious", "parsimonious"]}, {"w": "adamant", "kk": "[ˋædəmənt]", "pos": "adj.", "zh": "堅決的；固執的", "lv": 6, "ex": "Despite her parents' advice, she remained ____ about studying art abroad.", "root": "a-(不) + dam(征服) + -ant → 不可動搖的", "syn": "unyielding, resolute", "dist": ["abundant", "redundant", "relevant"]}, {"w": "altruistic", "kk": "[͵æltrʊˋɪstɪk]", "pos": "adj.", "zh": "利他主義的；無私的", "lv": 6, "ex": "Volunteering at disaster relief centers is a truly ____ act.", "root": "altru(他人) + -istic → 利他的", "syn": "selfless, philanthropic", "dist": ["artistic", "optimistic", "realistic"]}, {"w": "ameliorate", "kk": "[əˋmiljə͵ret]", "pos": "v.", "zh": "改善；減輕", "lv": 6, "ex": "New policies were introduced to ____ traffic congestion in the city center.", "root": "a-(向) + melior(更好) + -ate → 改善", "syn": "improve, mitigate", "dist": ["deteriorate", "accelerate", "elaborate"]}, {"w": "anomaly", "kk": "[əˋnɑməlɪ]", "pos": "n.", "zh": "異常現象；反常事物", "lv": 6, "ex": "Astronomers noticed a strange ____ in the orbit of the distant planet.", "root": "an-(無) + homal(平坦/規則) + -y → 不規則/異常", "syn": "irregularity, oddity", "dist": ["analogy", "anatomy", "autonomy"]}, {"w": "belligerent", "kk": "[bəˋlɪdʒərənt]", "pos": "adj.", "zh": "好戰的；挑釁的", "lv": 6, "ex": "His ____ tone escalated a minor disagreement into a heated argument.", "root": "belli(戰爭) + ger(攜帶) + -ent → 好戰的", "syn": "aggressive, combative", "dist": ["intelligent", "diligent", "negligent"]}, {"w": "capricious", "kk": "[kəˋprɪʃəs]", "pos": "adj.", "zh": "反覆無常的；任性的", "lv": 6, "ex": "Mountain weather in Taiwan can be ____, shifting from sunny to foggy in minutes.", "root": "capr(山羊) + -icious → 像山羊般跳躍不定", "syn": "fickle, unpredictable", "dist": ["suspicious", "delicious", "malicious"]}, {"w": "clandestine", "kk": "[klænˋdɛstɪn]", "pos": "adj.", "zh": "秘密的；暗中進行的", "lv": 6, "ex": "The spies held a ____ meeting at midnight to exchange encrypted files.", "root": "clam(秘密地) + -destine → 秘密的", "syn": "covert, secretive", "dist": ["destiny", "pristine", "intestine"]}, {"w": "conundrum", "kk": "[kəˋnʌndrəm]", "pos": "n.", "zh": "難題；謎語", "lv": 6, "ex": "Balancing economic development with environmental protection remains a global ____.", "root": "牛津大學古俚語(難解之謎) → 難題", "syn": "dilemma, riddle", "dist": ["momentum", "spectrum", "pendulum"]}, {"w": "corroborate", "kk": "[kəˋrɑbə͵ret]", "pos": "v.", "zh": "證實；支持(論點)", "lv": 6, "ex": "Security camera footage helped ____ the eyewitness's account of the accident.", "root": "cor-(加強) + robor(橡樹/力量) + -ate → 強力證實", "syn": "confirm, substantiate", "dist": ["collaborate", "elaborate", "evaporate"]}, {"w": "deleterious", "kk": "[͵dɛləˋtɪrɪəs]", "pos": "adj.", "zh": "有害的；有毒的", "lv": 6, "ex": "Excessive screen time before bed has a ____ effect on sleep quality.", "root": "deleter(毀滅者) + -ious → 有害的", "syn": "harmful, detrimental", "dist": ["mysterious", "delirious", "serious"]}, {"w": "ephemeral", "kk": "[ɪˋfɛmərəl]", "pos": "adj.", "zh": "短暫的；朝生暮死的", "lv": 6, "ex": "Cherry blossoms are prized in spring precisely because their beauty is so ____.", "root": "epi-(在…上) + hemer(一天) + -al → 僅維持一天的/短暫的", "syn": "fleeting, transient", "dist": ["eternal", "external", "internal"]}, {"w": "equivocal", "kk": "[ɪˋkwɪvək!]", "pos": "adj.", "zh": "含糊其辭的；模稜兩可的", "lv": 6, "ex": "The spokesperson gave an ____ reply that left reporters guessing.", "root": "equi-(相等) + voc(聲音) + -al → 兩種聲音都像/含糊的", "syn": "ambiguous, evasive", "dist": ["vocal", "reciprocal", "unequivocal"]}, {"w": "fastidious", "kk": "[fæsˋtɪdɪəs]", "pos": "adj.", "zh": "挑剔的；一絲不苟的", "lv": 6, "ex": "He is so ____ about cleanliness that he wipes his desk three times a day.", "root": "fastidi(厭惡/挑剔) + -ous → 挑剔的", "syn": "meticulous, finicky", "dist": ["tedious", "studious", "hideous"]}, {"w": "gregarious", "kk": "[grɪˋgɛrɪəs]", "pos": "adj.", "zh": "愛社交的；群居的", "lv": 6, "ex": "Dolphins are ____ animals that travel and hunt together in pods.", "root": "greg(獸群) + -arious → 群居的/愛社交的", "syn": "sociable, outgoing", "dist": ["precarious", "hilarious", "notorious"]}, {"w": "idiosyncrasy", "kk": "[͵ɪdɪoˋsɪŋkrəsɪ]", "pos": "n.", "zh": "個人癖好；特質", "lv": 6, "ex": "Pacing back and forth while memorizing formulas is one of his harmless ____.", "root": "idio-(獨特) + syn-(共同) + crasy(混合) → 獨特脾性", "syn": "quirk, eccentricity", "dist": ["democracy", "bureaucracy", "diplomacy"]}, {"w": "ubiquitous", "kk": "[juˋbɪkwətəs]", "pos": "adj.", "zh": "無所不在的；普遍存在的", "lv": 6, "ex": "Convenience stores are ____ across Taiwan, often found on every street corner.", "root": "ubique(到處) + -ous → 無所不在的", "syn": "omnipresent, pervasive", "dist": ["ambiguous", "iniquitous", "fortuitous"]}];
 
-    // State
     let selectedLevel = 1;
     let selectedCount = 10;
     let audioEnabled = true;
 
-    let saveData = JSON.parse(localStorage.getItem('vocab_dungeon_save') || '{"slain":0,"mastered":[],"wrong":[]}');
+    let saveData = JSON.parse(localStorage.getItem('vocab_dungeon_v2') || '{"slain":0,"mastered":[],"wrong":[],"recent":[]}');
 
     // Battle State
     let quizQueue = [];
@@ -534,9 +661,98 @@
     let score = 0;
     let sessionLogs = [];
     let currentQuestion = null;
+    let isAnswered = false;
 
-    // Web Audio Sound Effects (No external mp3 needed)
+    // Timer & Skills
+    let timerInterval = null;
+    let timeLeft = 15.0;
+    let questionStartTime = 0;
+    let isFrozen = false;
+    let skills = { s5050: 1, freeze: 1, heal: 1 };
+
+    // Spelling State
+    let spellTarget = '';
+    let spellUserChars = [];
+
+    // ==================== ROBUST AUDIO & TTS ENGINE ====================
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let preferredVoice = null;
+
+    function loadEnglishVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return;
+      preferredVoice =
+        voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural'))) ||
+        voices.find(v => v.lang.startsWith('en-US')) ||
+        voices.find(v => v.lang.startsWith('en'));
+    }
+
+    if ('speechSynthesis' in window) {
+      loadEnglishVoice();
+      window.speechSynthesis.onvoiceschanged = loadEnglishVoice;
+    }
+
+    // Unlock audio engine on first user gesture
+    function unlockAudioEngine() {
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.resume();
+          const silent = new SpeechSynthesisUtterance(' ');
+          silent.volume = 0;
+          window.speechSynthesis.speak(silent);
+        }
+      } catch (e) {}
+    }
+
+    function playFallbackDictionaryAudio(word, rate) {
+      try {
+        const audio = new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=2`);
+        audio.playbackRate = rate;
+        audio.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    function speakEnglish(text, rate = 1.0, fallbackWord = null) {
+      if (!text) return;
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.resume();
+          loadEnglishVoice();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'en-US';
+          if (preferredVoice) utter.voice = preferredVoice;
+          utter.rate = rate;
+          utter.pitch = 1.0;
+          utter.volume = 1.0;
+
+          let started = false;
+          utter.onstart = () => { started = true; };
+          utter.onerror = () => {
+            if (fallbackWord) playFallbackDictionaryAudio(fallbackWord, rate);
+          };
+
+          window.speechSynthesis.speak(utter);
+
+          // Safety fallback if browser speechSynthesis silently hangs
+          setTimeout(() => {
+            if (!started && fallbackWord) {
+              playFallbackDictionaryAudio(fallbackWord, rate);
+            }
+          }, 450);
+          return;
+        } catch (e) {}
+      }
+      if (fallbackWord) playFallbackDictionaryAudio(fallbackWord, rate);
+    }
+
+    function speakFullSentence(wordObj, rate = 1.0) {
+      const fullSentence = wordObj.ex.replace('____', wordObj.w);
+      speakEnglish(fullSentence, rate, wordObj.w);
+    }
+
     function playTone(type) {
       try {
         if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -549,77 +765,97 @@
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(523.25, now);
           osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
-          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.setValueAtTime(0.22, now);
           gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
           osc.start(now); osc.stop(now + 0.16);
+        } else if (type === 'crit') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.setValueAtTime(990, now + 0.08);
+          osc.frequency.setValueAtTime(1320, now + 0.16);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+          osc.start(now); osc.stop(now + 0.28);
+        } else if (type === 'poke') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(480, now + 0.09);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+          osc.start(now); osc.stop(now + 0.1);
         } else {
           osc.type = 'sawtooth';
           osc.frequency.setValueAtTime(180, now);
           osc.frequency.linearRampToValueAtTime(110, now + 0.25);
-          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.setValueAtTime(0.22, now);
           gain.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
           osc.start(now); osc.stop(now + 0.26);
         }
       } catch (e) {}
     }
 
-    // Text-to-Speech
-    function speakText(text, rate = 1.0) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-US';
-      utter.rate = rate;
-      window.speechSynthesis.speak(utter);
-    }
-
-    // SVG Monster Generator
-    function renderMonsterSVG(seed, qType) {
+    // ==================== MONSTER SVG & INTERACTION ====================
+    function renderMonsterSVG(seed, qType, isBoss) {
       const colors = ['#38bdf8', '#a855f7', '#f59e0b', '#10b981', '#f43f5e', '#ec4899'];
-      const c1 = colors[seed % colors.length];
-      const c2 = colors[(seed + 2) % colors.length];
+      const c1 = isBoss ? '#e11d48' : colors[seed % colors.length];
+      const c2 = isBoss ? '#facc15' : colors[(seed + 2) % colors.length];
+      const crown = isBoss ? `<polygon points="30,22 38,6 50,18 62,6 70,22" fill="#facc15" stroke="#fef08a" stroke-width="2"/>` : '';
+
       if (qType === 'audio') {
-        return `<svg viewBox="0 0 100 100" width="88" height="88">
-          <defs><radialGradient id="g${seed}" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="#312e81"/></radialGradient></defs>
-          <circle cx="50" cy="52" r="34" fill="url(#g${seed})" />
-          <path d="M16 45 Q8 25 26 24" stroke="${c2}" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M84 45 Q92 25 74 24" stroke="${c2}" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <circle cx="38" cy="48" r="6" fill="#fff"/><circle cx="38" cy="48" r="3" fill="#0f172a"/>
-          <circle cx="62" cy="48" r="6" fill="#fff"/><circle cx="62" cy="48" r="3" fill="#0f172a"/>
-          <path d="M40 65 Q50 73 60 65" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        return `<svg viewBox="0 0 100 100" width="90" height="90">
+          ${crown}
+          <circle cx="50" cy="54" r="33" fill="${c1}" />
+          <path d="M16 46 Q8 26 26 25" stroke="${c2}" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M84 46 Q92 26 74 25" stroke="${c2}" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="38" cy="50" r="6" fill="#fff"/><circle cx="38" cy="50" r="3" fill="#0f172a"/>
+          <circle cx="62" cy="50" r="6" fill="#fff"/><circle cx="62" cy="50" r="3" fill="#0f172a"/>
+          <path d="M40 67 Q50 75 60 67" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
         </svg>`;
       }
-      return `<svg viewBox="0 0 100 100" width="88" height="88">
-        <rect x="20" y="24" width="60" height="56" rx="22" fill="${c1}" />
-        <polygon points="28,24 22,8 40,20" fill="${c2}" />
-        <polygon points="72,24 78,8 60,20" fill="${c2}" />
-        <circle cx="38" cy="48" r="7" fill="#fff"/><circle cx="39" cy="48" r="3.5" fill="#0f172a"/>
-        <circle cx="62" cy="48" r="7" fill="#fff"/><circle cx="61" cy="48" r="3.5" fill="#0f172a"/>
-        <polygon points="42,66 46,60 50,66 54,60 58,66" fill="#fff"/>
+      return `<svg viewBox="0 0 100 100" width="90" height="90">
+        ${crown}
+        <rect x="20" y="25" width="60" height="55" rx="22" fill="${c1}" />
+        <polygon points="28,25 22,10 40,21" fill="${c2}" />
+        <polygon points="72,25 78,10 60,21" fill="${c2}" />
+        <circle cx="38" cy="49" r="7" fill="#fff"/><circle cx="39" cy="49" r="3.5" fill="#0f172a"/>
+        <circle cx="62" cy="49" r="7" fill="#fff"/><circle cx="61" cy="49" r="3.5" fill="#0f172a"/>
+        <polygon points="42,67 46,61 50,67 54,61 58,67" fill="#fff"/>
       </svg>`;
     }
 
-    // Update Home Stats
+    const monsterTaunts = [
+      '「哼！這個大考高頻字你背過嗎？」',
+      '「別亂點我！快看題目！」',
+      '「小心我的拼字陷阱！」',
+      '「聽得出來我在唸哪個單字嗎？」',
+      '「連擊越高，我受到的傷害越痛！」'
+    ];
+    document.getElementById('monsterArt').addEventListener('click', () => {
+      playTone('poke');
+      const taunt = monsterTaunts[Math.floor(Math.random() * monsterTaunts.length)];
+      document.getElementById('monsterSpeech').textContent = taunt;
+    });
+
+    // ==================== HOME UI & ANTI-REPEAT QUESTION GENERATOR ====================
     function refreshHomeUI() {
       document.getElementById('statSlain').textContent = saveData.slain;
       document.getElementById('statMastered').textContent = `${saveData.mastered.length} / ${VOCAB_DB.length}`;
       document.getElementById('statWrongCount').textContent = saveData.wrong.length;
       document.getElementById('revengeBtn').textContent = `🔥 弱點特訓 (${saveData.wrong.length})`;
 
-      const lv = Math.floor(saveData.slain / 10) + 1;
+      const lv = Math.floor(saveData.slain / 12) + 1;
       const titles = ['單字見習生', '詞彙探索者', '文法騎士', '字根魔導士', '學測破陣者', '指考大宗師'];
       const title = titles[Math.min(lv - 1, titles.length - 1)];
       document.getElementById('rankBadge').textContent = `Lv.${lv} ${title}`;
     }
 
-    // Level & Count Selection
     const scopeLabels = {
-      1: '包含 第 1 級（高一上基礎字彙）',
-      2: '包含 第 1～2 級（高一上 + 高一下完整範圍）',
-      3: '包含 第 1～3 級（高一全 + 高二上核心字彙）',
-      4: '包含 第 1～4 級（高一至高二下學測核心範圍）',
-      5: '包含 第 1～5 級（高一至高三上頂標進階範圍）',
-      6: '包含 第 1～6 級（高中三年六冊全包大滿貫）'
+      1: '包含 第 1 級（高一上基礎字彙，共 30 精選核心字）',
+      2: '包含 第 1～2 級（高一上下冊完整範圍，共 60 字）',
+      3: '包含 第 1～3 級（高一至高二上核心範圍，共 90 字）',
+      4: '包含 第 1～4 級（高一至高二下學測範圍，共 120 字）',
+      5: '包含 第 1～5 級（高一至高三上頂標範圍，共 150 字）',
+      6: '包含 第 1～6 級（高中三年六冊全包大滿貫，共 180 字）'
     };
 
     document.querySelectorAll('.lv-btn').forEach(btn => {
@@ -643,7 +879,6 @@
       audioEnabled = e.target.checked;
     });
 
-    // Shuffle helper
     function shuffle(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -653,64 +888,154 @@
       return a;
     }
 
-    // Build Weighted Question Pool (Level N downward inclusive, >=50% from Level N)
+    // Prioritize words not seen in recent sessions
+    function prioritizeUnseen(pool) {
+      const recentSet = new Set(saveData.recent || []);
+      const fresh = shuffle(pool.filter(item => !recentSet.has(item.w)));
+      const seen = shuffle(pool.filter(item => recentSet.has(item.w)));
+      return [...fresh, ...seen];
+    }
+
     function generateQuestions(maxLv, count, customWords = null) {
       let chosen = [];
       if (customWords) {
         chosen = shuffle(customWords).slice(0, count);
       } else {
-        const topPool = shuffle(VOCAB_DB.filter(item => item.lv === maxLv));
-        const lowerPool = shuffle(VOCAB_DB.filter(item => item.lv < maxLv));
+        const topPool = prioritizeUnseen(VOCAB_DB.filter(item => item.lv === maxLv));
+        const lowerPool = prioritizeUnseen(VOCAB_DB.filter(item => item.lv < maxLv));
         const targetTop = maxLv === 1 ? count : Math.min(topPool.length, Math.ceil(count * 0.5));
         chosen = [...topPool.slice(0, targetTop)];
         const remaining = count - chosen.length;
         if (remaining > 0) {
-          const restPool = shuffle([...lowerPool, ...topPool.slice(targetTop)]);
+          const restPool = [...lowerPool, ...topPool.slice(targetTop)];
           chosen = chosen.concat(restPool.slice(0, remaining));
         }
         chosen = shuffle(chosen);
       }
 
-      const canAudio = audioEnabled && ('speechSynthesis' in window);
-      const types = canAudio ? ['cloze', 'meaning', 'root', 'audio'] : ['cloze', 'meaning', 'root'];
+      // Record into recent history (keep last 90 words so consecutive games feel fresh)
+      const updatedRecent = [...(saveData.recent || []), ...chosen.map(x => x.w)].slice(-90);
+      saveData.recent = updatedRecent;
+      localStorage.setItem('vocab_dungeon_v2', JSON.stringify(saveData));
+
+      // 5 Creative Question Types: cloze, meaning, root, audio, spell
+      const baseTypes = audioEnabled
+        ? ['cloze', 'audio', 'meaning', 'spell', 'root']
+        : ['cloze', 'meaning', 'spell', 'root'];
 
       return chosen.map((wordObj, idx) => {
-        const qType = types[idx % types.length];
-        // Build 4 options
+        const qType = baseTypes[idx % baseTypes.length];
+        const isBoss = (idx === chosen.length - 1);
+
         let distractors = wordObj.dist.map(d => VOCAB_DB.find(x => x.w === d) || { w: d, zh: '干擾選項', pos: wordObj.pos });
-        // Ensure 3 distinct distractors from DB when needed for Chinese meaning mode
         const fallbackPool = shuffle(VOCAB_DB.filter(x => x.w !== wordObj.w));
         while (distractors.length < 3) {
           distractors.push(fallbackPool.pop());
         }
 
         if (qType === 'meaning') {
-          // Prompt: English word -> Choose Chinese meaning
           const opts = shuffle([
             { text: `${wordObj.pos} ${wordObj.zh}`, correct: true },
             ...fallbackPool.slice(0, 3).map(d => ({ text: `${d.pos} ${d.zh}`, correct: false }))
           ]);
-          return { wordObj, qType, opts };
-        } else if (qType === 'audio') {
-          // Prompt: Hidden word (Audio only) -> Choose English word
-          const opts = shuffle([
-            { text: wordObj.w, correct: true },
-            ...distractors.slice(0, 3).map(d => ({ text: d.w, correct: false }))
-          ]);
-          return { wordObj, qType, opts };
+          return { wordObj, qType, opts, isBoss };
         } else {
-          // Cloze or Root -> Choose English word
           const opts = shuffle([
             { text: wordObj.w, correct: true },
             ...distractors.slice(0, 3).map(d => ({ text: d.w, correct: false }))
           ]);
-          return { wordObj, qType, opts };
+          return { wordObj, qType, opts, isBoss };
         }
       });
     }
 
-    // Start Battle
+    // ==================== TIMER & TACTICAL SKILLS ====================
+    function startQuestionTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 15.0;
+      isFrozen = false;
+      questionStartTime = Date.now();
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (isAnswered || isFrozen) return;
+        timeLeft = Math.max(0, timeLeft - 0.1);
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          // Time's up counts as miss
+          if (currentQuestion.qType === 'spell') {
+            finishQuestion(false, null);
+          } else {
+            finishQuestion(false, null);
+          }
+        }
+      }, 100);
+    }
+
+    function updateTimerUI() {
+      const pct = (timeLeft / 15.0) * 100;
+      document.getElementById('timerFill').style.width = pct + '%';
+      document.getElementById('timerSec').textContent = isFrozen ? '❄️ 凍結中' : timeLeft.toFixed(1) + 's';
+      const elapsed = (Date.now() - questionStartTime) / 1000;
+      document.getElementById('critHint').textContent = isFrozen
+        ? '❄️ 時間已凍結！從容作答吧'
+        : elapsed <= 8.0
+          ? '⚡ 8秒內答對觸發神速暴擊！'
+          : '⏱️ 穩定作答中（剩餘時間）';
+    }
+
+    function refreshSkillButtons() {
+      const b50 = document.getElementById('skill5050');
+      const bFrz = document.getElementById('skillFreeze');
+      const bHeal = document.getElementById('skillHeal');
+
+      b50.disabled = skills.s5050 <= 0 || isAnswered || (currentQuestion && currentQuestion.qType === 'spell');
+      b50.innerHTML = `<span>🔍 破甲斬</span><span style="font-size:0.66rem;color:var(--muted);">刪2錯項 (${skills.s5050})</span>`;
+
+      bFrz.disabled = skills.freeze <= 0 || isAnswered || isFrozen;
+      bFrz.innerHTML = `<span>⏳ 時間凍結</span><span style="font-size:0.66rem;color:var(--muted);">暫停計時 (${skills.freeze})</span>`;
+
+      bHeal.disabled = skills.heal <= 0 || hp >= 5;
+      bHeal.innerHTML = `<span>🧪 生命藥水</span><span style="font-size:0.66rem;color:var(--muted);">回復1愛心 (${skills.heal})</span>`;
+    }
+
+    document.getElementById('skill5050').addEventListener('click', () => {
+      if (skills.s5050 <= 0 || isAnswered || currentQuestion.qType === 'spell') return;
+      skills.s5050--;
+      playTone('poke');
+      const buttons = Array.from(document.querySelectorAll('#optionsList .opt-btn'));
+      let removed = 0;
+      currentQuestion.opts.forEach((o, idx) => {
+        if (!o.correct && removed < 2) {
+          buttons[idx].classList.add('eliminated');
+          removed++;
+        }
+      });
+      refreshSkillButtons();
+    });
+
+    document.getElementById('skillFreeze').addEventListener('click', () => {
+      if (skills.freeze <= 0 || isAnswered || isFrozen) return;
+      skills.freeze--;
+      isFrozen = true;
+      playTone('poke');
+      updateTimerUI();
+      refreshSkillButtons();
+    });
+
+    document.getElementById('skillHeal').addEventListener('click', () => {
+      if (skills.heal <= 0 || hp >= 5) return;
+      skills.heal--;
+      hp = Math.min(5, hp + 1);
+      playTone('hit');
+      document.getElementById('hpHearts').textContent = '❤️'.repeat(hp) + '🖤'.repeat(5 - hp);
+      refreshSkillButtons();
+    });
+
+    // ==================== BATTLE FLOW ====================
     function startBattle(customList = null) {
+      unlockAudioEngine();
       quizQueue = generateQuestions(selectedLevel, selectedCount, customList);
       currentIdx = 0;
       hp = 5;
@@ -718,6 +1043,7 @@
       maxCombo = 0;
       score = 0;
       sessionLogs = [];
+      skills = { s5050: 1, freeze: 1, heal: 1 };
 
       document.getElementById('homeView').classList.add('hidden');
       document.getElementById('resultView').classList.add('hidden');
@@ -727,111 +1053,238 @@
       renderQuestion();
     }
 
+    function setupSpellMode(wordObj) {
+      const spellBox = document.getElementById('spellBox');
+      const slotsEl = document.getElementById('spellSlots');
+      const bankEl = document.getElementById('spellBank');
+      spellBox.classList.remove('hidden');
+
+      spellTarget = wordObj.w.toLowerCase();
+      // Reveal first and last letters to make mobile typing fast & fun
+      const middleChars = spellTarget.slice(1, -1).split('');
+      spellUserChars = [];
+
+      function renderSlots() {
+        slotsEl.innerHTML = '';
+        // First letter fixed
+        const first = document.createElement('div');
+        first.className = 'spell-slot fixed';
+        first.textContent = spellTarget[0];
+        slotsEl.appendChild(first);
+
+        // Middle user slots
+        for (let i = 0; i < middleChars.length; i++) {
+          const s = document.createElement('div');
+          s.className = 'spell-slot';
+          s.textContent = spellUserChars[i] || '';
+          slotsEl.appendChild(s);
+        }
+
+        // Last letter fixed
+        const last = document.createElement('div');
+        last.className = 'spell-slot fixed';
+        last.textContent = spellTarget[spellTarget.length - 1];
+        slotsEl.appendChild(last);
+      }
+
+      renderSlots();
+      bankEl.innerHTML = '';
+      const scrambled = shuffle(middleChars);
+      scrambled.forEach((ch) => {
+        const btn = document.createElement('button');
+        btn.className = 'tile-btn';
+        btn.textContent = ch;
+        btn.onclick = () => {
+          if (isAnswered || spellUserChars.length >= middleChars.length) return;
+          playTone('poke');
+          spellUserChars.push(ch);
+          btn.disabled = true;
+          renderSlots();
+        };
+        bankEl.appendChild(btn);
+      });
+
+      document.getElementById('spellClearBtn').onclick = () => {
+        if (isAnswered) return;
+        spellUserChars = [];
+        bankEl.querySelectorAll('.tile-btn').forEach(b => b.disabled = false);
+        renderSlots();
+      };
+
+      document.getElementById('spellSubmitBtn').onclick = () => {
+        if (isAnswered) return;
+        const assembled = spellTarget[0] + spellUserChars.join('') + spellTarget[spellTarget.length - 1];
+        finishQuestion(assembled === spellTarget, null);
+      };
+    }
+
     function renderQuestion() {
+      isAnswered = false;
       currentQuestion = quizQueue[currentIdx];
-      const { wordObj, qType, opts } = currentQuestion;
+      const { wordObj, qType, opts, isBoss } = currentQuestion;
 
       document.getElementById('qCounter').textContent = `第 ${currentIdx + 1} / ${quizQueue.length} 題`;
       document.getElementById('comboBadge').textContent = `🔥 ${combo} Combo`;
       document.getElementById('hpHearts').textContent = '❤️'.repeat(hp) + '🖤'.repeat(5 - hp);
-      document.getElementById('progressFill').style.width = `${(currentIdx / quizQueue.length) * 100}%`;
+      document.getElementById('monsterSpeech').textContent = isBoss ? '👑 「最終魔王降臨！接招吧！」' : '';
+
+      const arenaEl = document.getElementById('arenaBox');
+      arenaEl.classList.toggle('boss-arena', isBoss);
 
       const tagEl = document.getElementById('qTypeTag');
       const promptEl = document.getElementById('promptBox');
-      tagEl.classList.remove('audio-mode');
+      tagEl.classList.remove('audio-mode', 'boss-tag');
 
-      document.getElementById('monsterArt').innerHTML = renderMonsterSVG(currentIdx + wordObj.lv, qType);
-
-      if (qType === 'cloze') {
-        tagEl.textContent = `📝 情境克漏字｜Lv.${wordObj.lv}`;
-        promptEl.innerHTML = `<div>${wordObj.ex}</div><div style="font-size:0.8rem;color:var(--muted);">提示：${wordObj.pos} ${wordObj.zh}</div>`;
-      } else if (qType === 'meaning') {
-        tagEl.textContent = `⚡ 語意狙擊｜Lv.${wordObj.lv}`;
-        promptEl.innerHTML = `<div style="font-size:1.65rem;font-weight:800;color:var(--primary);">${wordObj.w}</div><div style="font-size:0.85rem;color:var(--muted);">${wordObj.kk}</div>`;
-      } else if (qType === 'root') {
-        tagEl.textContent = `🧩 字根拆解謎題｜Lv.${wordObj.lv}`;
-        promptEl.innerHTML = `<div style="color:#fde68a;">${wordObj.root}</div><div style="font-size:0.82rem;color:var(--muted);">請選出符合此字源與詞義「${wordObj.zh}」的單字</div>`;
-      } else if (qType === 'audio') {
-        tagEl.textContent = `🎧 聲波盲測（聽音辨字）｜Lv.${wordObj.lv}`;
-        tagEl.classList.add('audio-mode');
-        promptEl.innerHTML = `<div style="color:#e9d5ff;">〰️ 聲波迷霧籠罩中 〰️</div><div style="font-size:0.82rem;color:var(--muted);">點擊下方按鈕聆聽發音，選出正確單字</div>`;
-        setTimeout(() => speakText(wordObj.w, 1.0), 250);
-      }
+      document.getElementById('monsterArt').innerHTML = renderMonsterSVG(currentIdx + wordObj.lv, qType, isBoss);
 
       const optList = document.getElementById('optionsList');
+      const spellBox = document.getElementById('spellBox');
       optList.innerHTML = '';
-      const letters = ['A', 'B', 'C', 'D'];
-      opts.forEach((o, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'opt-btn';
-        btn.innerHTML = `<span class="opt-prefix">${letters[i]}</span><span>${o.text}</span>`;
-        btn.onclick = () => handleAnswer(btn, o.correct);
-        optList.appendChild(btn);
-      });
+      optList.classList.remove('hidden');
+      spellBox.classList.add('hidden');
+
+      if (qType === 'cloze') {
+        tagEl.textContent = isBoss ? `👑 魔王戰：情境克漏字｜Lv.${wordObj.lv}` : `📝 情境克漏字｜Lv.${wordObj.lv}`;
+        promptEl.innerHTML = `<div>${wordObj.ex}</div><div style="font-size:0.8rem;color:var(--muted);">詞義提示：${wordObj.pos} ${wordObj.zh}</div>`;
+      } else if (qType === 'meaning') {
+        tagEl.textContent = isBoss ? `👑 魔王戰：語意狙擊｜Lv.${wordObj.lv}` : `⚡ 語意狙擊｜Lv.${wordObj.lv}`;
+        promptEl.innerHTML = `<div style="font-size:1.65rem;font-weight:800;color:var(--primary);">${wordObj.w}</div><div style="font-size:0.85rem;color:var(--muted);">${wordObj.kk}</div>`;
+      } else if (qType === 'root') {
+        tagEl.textContent = isBoss ? `👑 魔王戰：字根謎題｜Lv.${wordObj.lv}` : `🧩 字根拆解謎題｜Lv.${wordObj.lv}`;
+        promptEl.innerHTML = `<div style="color:#fde68a;">${wordObj.root}</div><div style="font-size:0.82rem;color:var(--muted);">請選出符合「${wordObj.pos} ${wordObj.zh}」的單字</div>`;
+      } else if (qType === 'audio') {
+        tagEl.textContent = isBoss ? `👑 魔王戰：聲波盲測｜Lv.${wordObj.lv}` : `🎧 聲波盲測（聽音辨字）｜Lv.${wordObj.lv}`;
+        tagEl.classList.add('audio-mode');
+        promptEl.innerHTML = `<div style="color:#e9d5ff;">〰️ 聲波迷霧籠罩中（文字已隱藏）〰️</div><div style="font-size:0.8rem;color:var(--muted);">請點擊下方「單字」或「整句」聆聽發音辨識單字</div>`;
+        // Speak immediately inside user interaction chain or right after render
+        speakEnglish(wordObj.w, 1.0, wordObj.w);
+      } else if (qType === 'spell') {
+        tagEl.textContent = isBoss ? `👑 魔王戰：拼字修復｜Lv.${wordObj.lv}` : `✍️ 拼字修復（點擊字母重組）｜Lv.${wordObj.lv}`;
+        optList.classList.add('hidden');
+        promptEl.innerHTML = `<div style="color:#6ee7b7;font-size:1.1rem;">${wordObj.pos} ${wordObj.zh}</div><div style="font-size:0.82rem;color:var(--muted);">${wordObj.ex}</div>`;
+        setupSpellMode(wordObj);
+      }
+
+      if (isBoss) tagEl.classList.add('boss-tag');
+
+      if (qType !== 'spell') {
+        const letters = ['A', 'B', 'C', 'D'];
+        opts.forEach((o, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          btn.innerHTML = `<span class="opt-prefix">${letters[i]}</span><span>${o.text}</span>`;
+          btn.onclick = () => finishQuestion(o.correct, btn);
+          optList.appendChild(btn);
+        });
+      }
 
       document.getElementById('feedbackBox').classList.add('hidden');
       document.getElementById('nextBtn').classList.add('hidden');
+
+      refreshSkillButtons();
+      startQuestionTimer();
     }
 
-    function handleAnswer(clickedBtn, isCorrect) {
-      const buttons = document.querySelectorAll('#optionsList .opt-btn');
-      buttons.forEach(b => b.disabled = true);
+    function finishQuestion(isCorrect, clickedBtn) {
+      if (isAnswered) return;
+      isAnswered = true;
+      clearInterval(timerInterval);
+      refreshSkillButtons();
 
-      const { wordObj, opts } = currentQuestion;
-      opts.forEach((o, idx) => {
-        if (o.correct) buttons[idx].classList.add('correct');
-      });
+      const { wordObj, qType, opts, isBoss } = currentQuestion;
+      if (qType !== 'spell') {
+        const buttons = document.querySelectorAll('#optionsList .opt-btn');
+        buttons.forEach(b => b.disabled = true);
+        opts.forEach((o, idx) => {
+          if (o.correct) buttons[idx].classList.add('correct');
+        });
+      } else {
+        document.querySelectorAll('#spellBank .tile-btn').forEach(b => b.disabled = true);
+      }
 
       const fb = document.getElementById('feedbackBox');
       fb.classList.remove('hidden', 'is-wrong');
 
+      const elapsed = (Date.now() - questionStartTime) / 1000;
+      const isCrit = isCorrect && elapsed <= 8.0;
+
       if (isCorrect) {
-        playTone('hit');
         combo++;
         if (combo > maxCombo) maxCombo = combo;
-        const mult = combo >= 5 ? 2 : combo >= 3 ? 1.5 : 1;
-        score += Math.round(100 * mult);
+        const comboMult = combo >= 5 ? 2 : combo >= 3 ? 1.5 : 1;
+        const critBonus = isCrit ? 50 : 0;
+        const bossBonus = isBoss ? 150 : 0;
+        const gained = Math.round(100 * comboMult) + critBonus + bossBonus;
+        score += gained;
+
         saveData.slain++;
         if (!saveData.mastered.includes(wordObj.w)) saveData.mastered.push(wordObj.w);
         saveData.wrong = saveData.wrong.filter(w => w !== wordObj.w);
-        fb.innerHTML = `<div style="color:var(--success);font-weight:800;margin-bottom:4px;">⚔️ 命中要害！+${Math.round(100 * mult)} 分</div>`;
+
+        if (isCrit) {
+          playTone('crit');
+          document.getElementById('arenaBox').classList.add('crit-flash');
+          setTimeout(() => document.getElementById('arenaBox').classList.remove('crit-flash'), 650);
+          fb.innerHTML = `<div style="color:#fbbf24;font-weight:800;margin-bottom:4px;">⚡ 神速暴擊 CRITICAL！+${gained} 分（${elapsed.toFixed(1)}秒擊殺）</div>`;
+        } else {
+          playTone('hit');
+          fb.innerHTML = `<div style="color:var(--success);font-weight:800;margin-bottom:4px;">⚔️ 命中要害！+${gained} 分</div>`;
+        }
       } else {
         playTone('miss');
-        clickedBtn.classList.add('wrong');
+        if (clickedBtn) clickedBtn.classList.add('wrong');
         document.getElementById('arenaBox').classList.add('shake');
         setTimeout(() => document.getElementById('arenaBox').classList.remove('shake'), 400);
         combo = 0;
         hp = Math.max(0, hp - 1);
         if (!saveData.wrong.includes(wordObj.w)) saveData.wrong.push(wordObj.w);
         fb.classList.add('is-wrong');
-        fb.innerHTML = `<div style="color:var(--danger);font-weight:800;margin-bottom:4px;">💥 遭到魔物反擊！HP -1</div>`;
+        const reason = timeLeft <= 0 ? '⏰ 時間到！遭到魔物突襲 HP -1' : '💥 遭到魔物反擊！HP -1';
+        fb.innerHTML = `<div style="color:var(--danger);font-weight:800;margin-bottom:4px;">${reason}</div>`;
       }
 
-      localStorage.setItem('vocab_dungeon_save', JSON.stringify(saveData));
+      localStorage.setItem('vocab_dungeon_v2', JSON.stringify(saveData));
       sessionLogs.push({ wordObj, isCorrect });
 
-      // Reveal full word card & speak
       const fullSentence = wordObj.ex.replace('____', `<b style="color:var(--primary);text-decoration:underline;">${wordObj.w}</b>`);
       fb.innerHTML += `
-        <div class="fb-word">${wordObj.w} <span style="font-size:0.85rem;color:var(--muted);font-weight:400;">${wordObj.kk}</span></div>
+        <div class="fb-word">
+          <span>${wordObj.w} <span style="font-size:0.84rem;color:var(--muted);font-weight:400;">${wordObj.kk}</span></span>
+          <button class="audio-btn sent" style="padding:4px 9px;font-size:0.74rem;" onclick="speakCurrentSentence()">🗣️ 朗讀整句</button>
+        </div>
         <div class="fb-meta">${wordObj.pos} ${wordObj.zh} ｜ 同義：${wordObj.syn}</div>
         <div style="margin-bottom:4px;">📖 ${fullSentence}</div>
-        <div style="font-size:0.8rem;color:#cbd5e1;">💡 ${wordObj.root}</div>
+        <div style="font-size:0.78rem;color:#cbd5e1;">💡 ${wordObj.root}</div>
       `;
 
-      speakText(wordObj.w, 1.0);
+      // Auto-pronounce the word upon reveal
+      speakEnglish(wordObj.w, 1.0, wordObj.w);
 
       document.getElementById('hpHearts').textContent = '❤️'.repeat(hp) + '🖤'.repeat(5 - hp);
       document.getElementById('comboBadge').textContent = `🔥 ${combo} Combo`;
 
       const nextBtn = document.getElementById('nextBtn');
       nextBtn.classList.remove('hidden');
-      if (hp === 0 || currentIdx === quizQueue.length - 1) {
-        nextBtn.textContent = '查看討伐戰報 🏆';
-      } else {
-        nextBtn.textContent = '下一關 ➜';
-      }
+      nextBtn.textContent = (hp === 0 || currentIdx === quizQueue.length - 1) ? '查看討伐戰報 🏆' : '下一關 ➜';
     }
+
+    window.speakCurrentSentence = function() {
+      if (currentQuestion) speakFullSentence(currentQuestion.wordObj, 1.0);
+    };
+
+    // 4 Audio Buttons in Arena
+    document.getElementById('speakWordNormBtn').addEventListener('click', () => {
+      if (currentQuestion) speakEnglish(currentQuestion.wordObj.w, 1.0, currentQuestion.wordObj.w);
+    });
+    document.getElementById('speakWordSlowBtn').addEventListener('click', () => {
+      if (currentQuestion) speakEnglish(currentQuestion.wordObj.w, 0.7, currentQuestion.wordObj.w);
+    });
+    document.getElementById('speakSentNormBtn').addEventListener('click', () => {
+      if (currentQuestion) speakFullSentence(currentQuestion.wordObj, 1.0);
+    });
+    document.getElementById('speakSentSlowBtn').addEventListener('click', () => {
+      if (currentQuestion) speakFullSentence(currentQuestion.wordObj, 0.7);
+    });
 
     document.getElementById('nextBtn').addEventListener('click', () => {
       if (hp === 0 || currentIdx >= quizQueue.length - 1) {
@@ -840,13 +1293,6 @@
         currentIdx++;
         renderQuestion();
       }
-    });
-
-    document.getElementById('speakNormalBtn').addEventListener('click', () => {
-      if (currentQuestion) speakText(currentQuestion.wordObj.w, 1.0);
-    });
-    document.getElementById('speakSlowBtn').addEventListener('click', () => {
-      if (currentQuestion) speakText(currentQuestion.wordObj.w, 0.7);
     });
 
     function showResults() {
@@ -864,14 +1310,18 @@
       document.getElementById('resMaxCombo').textContent = maxCombo;
 
       const listEl = document.getElementById('resultList');
-      listEl.innerHTML = sessionLogs.map(log => `
+      listEl.innerHTML = sessionLogs.map((log, i) => `
         <div class="word-item">
           <div>
             <span class="tag-lv">Lv.${log.wordObj.lv}</span>
             <strong>${log.wordObj.w}</strong>
-            <span style="color:var(--muted);font-size:0.82rem;">${log.wordObj.zh}</span>
+            <span style="color:var(--muted);font-size:0.8rem;">${log.wordObj.zh}</span>
           </div>
-          <div>${log.isCorrect ? '✅' : '❌'}</div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button class="audio-btn" style="padding:4px 8px;font-size:0.74rem;" onclick="speakEnglish('${log.wordObj.w}', 1.0, '${log.wordObj.w}')">單字</button>
+            <button class="audio-btn sent" style="padding:4px 8px;font-size:0.74rem;" onclick="speakByWord('${log.wordObj.w}')">整句</button>
+            <span>${log.isCorrect ? '✅' : '❌'}</span>
+          </div>
         </div>
       `).join('');
 
@@ -886,6 +1336,11 @@
 
       refreshHomeUI();
     }
+
+    window.speakByWord = function(w) {
+      const obj = VOCAB_DB.find(x => x.w === w);
+      if (obj) speakFullSentence(obj, 1.0);
+    };
 
     // Navigation & Dex
     document.getElementById('startBtn').addEventListener('click', () => startBattle());
@@ -908,13 +1363,16 @@
       const list = filterLv === 0 ? VOCAB_DB : VOCAB_DB.filter(x => x.lv === filterLv);
       document.getElementById('dexList').innerHTML = list.map(item => {
         const unlocked = saveData.mastered.includes(item.w);
-        return `<div class="word-item" style="opacity:${unlocked ? 1 : 0.72};">
-          <div>
+        return `<div class="word-item" style="opacity:${unlocked ? 1 : 0.78};">
+          <div style="flex:1;">
             <span class="tag-lv">Lv.${item.lv}</span>
-            <strong>${item.w}</strong> <span style="font-size:0.78rem;color:var(--muted);">${item.kk}</span>
-            <div style="font-size:0.82rem;color:#cbd5e1;margin-top:2px;">${item.pos} ${item.zh}</div>
+            <strong>${item.w}</strong> <span style="font-size:0.76rem;color:var(--muted);">${item.kk}</span>
+            <div style="font-size:0.8rem;color:#cbd5e1;margin-top:2px;">${item.pos} ${item.zh}</div>
           </div>
-          <button class="audio-btn" style="padding:6px 10px;" onclick="speakText('${item.w}', 1.0)">🔊</button>
+          <div style="display:flex;gap:5px;">
+            <button class="audio-btn" style="padding:5px 8px;font-size:0.74rem;" onclick="speakEnglish('${item.w}', 1.0, '${item.w}')">🔊</button>
+            <button class="audio-btn sent" style="padding:5px 8px;font-size:0.74rem;" onclick="speakByWord('${item.w}')">🗣️</button>
+          </div>
         </div>`;
       }).join('');
     }
@@ -936,7 +1394,6 @@
       });
     });
 
-    // Init
     refreshHomeUI();
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});

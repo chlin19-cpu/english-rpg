@@ -35,5 +35,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Vocab Dungeon server running at http://localhost:${PORT}`);
+  console.log(`Vocab Dungeon v2 server running at http://localhost:${PORT}`);
 });
