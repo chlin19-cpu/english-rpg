@@ -1,0 +1,12 @@
+{
+  "name": "vocabdungeon",
+  "version": "1.0.0",
+  "description": "Taiwan High School Level 1-6 Gamified Vocabulary & Listening Challenge PWA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
